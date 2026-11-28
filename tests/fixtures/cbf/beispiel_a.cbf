@@ -1,0 +1,32 @@
+VER
+2
+
+OBJSENSE
+MIN
+
+VAR
+2 1
+F 2
+
+INT
+2
+0
+1
+
+PSDCON
+1
+2
+
+OBJACOORD
+2
+0 1.0
+1 1.0
+
+HCOORD
+2
+0 0 0 0 1.0
+0 1 1 1 1.0
+
+DCOORD
+1
+0 1 0 1.5

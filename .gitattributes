@@ -1,0 +1,4 @@
+# LF everywhere: golden CBF files are compared byte for byte (master 5.4, W9),
+# and core.autocrlf=true on Windows would otherwise check them out with CRLF.
+* text=auto eol=lf
+*.pdf binary

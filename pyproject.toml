@@ -1,0 +1,105 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "misdp"
+dynamic = ["version"]
+description = "Model mixed-integer semidefinite programs in Python and export them as CBF files."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=2.5",
+    "scipy>=1.18",
+]
+
+[project.optional-dependencies]
+examples = ["networkx>=3.7"]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "hypothesis>=6.170",
+    # ruff can change formatting in minor releases; bump the cap deliberately
+    "ruff>=0.17.4,<0.18",
+    "mypy>=2.4",
+    "cvxpy>=1.9",
+    "networkx>=3.7",
+]
+
+[tool.hatch.version]
+path = "src/misdp/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/misdp"]
+
+[tool.hatch.build.targets.sdist]
+# tests/ ships so packagers can run it; it also reads tools/ and conftest.py (#203)
+include = ["/src", "/tests", "/tools", "/conftest.py"]
+
+# ruff: line-length 88 and target-version (from requires-python) are the defaults.
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N", "D"]
+ignore = [
+    # conflict with ruff format (docs.astral.sh/ruff/formatter/#conflicting-lint-rules)
+    "D206",
+    "D300",
+    # uppercase matrix names (C, M, X) follow math convention and master 5.2 signatures
+    "N803",
+    "N806",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+# UnsupportedConstruct is a contract name (master 5.3) without the Error suffix
+"src/misdp/errors.py" = ["N818"]
+
+[tool.mypy]
+files = ["src", "tests", "tools", "conftest.py"]
+python_version = "3.12"
+# needed because "tests" is in files: tests import tests.fixtures.*, and tests/core and
+# tests/io may hold files with the same name; without these mypy maps them ambiguously
+mypy_path = "src"
+explicit_package_bases = true
+warn_unused_configs = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+# The per-module flags of --strict (mypy 2.4). Never set strict = true here: mypy applies
+# it to every module. "pkg.*" matches pkg itself and all its submodules.
+module = [
+    "misdp.ir.*",
+    "misdp.errors.*",
+    "misdp.core.*",
+    "misdp.compile.*",
+    "misdp.io.*",
+    "tools.*",
+]
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_reexport = true
+strict_equality = true
+extra_checks = true
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "-ra"]
+strict_markers = true
+strict_config = true
+strict_xfail = true
+markers = [
+    "scipsdp: needs a local SCIP-SDP binary; skipped when it is missing",
+    "slow: long-running test",
+]
