@@ -27,7 +27,7 @@
     
     
       
-        <title>Concepts - misdp</title>
+        <title>Concepts - MISDP Modeling Framework</title>
       
     
     
@@ -80,7 +80,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="misdp" class="md-header__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-header__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,7 +94,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            misdp
+            MISDP Modeling Framework
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -190,13 +190,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="misdp" class="md-nav__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-nav__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    misdp
+    MISDP Modeling Framework
   </label>
   
     <div class="md-nav__source">
@@ -701,10 +701,10 @@
 
 
 <h1 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h1>
-<p>This page explains how <code>misdp</code> sees a problem and what happens between your Python code
+<p>This page explains how the MISDP Modeling Framework sees a problem and what happens between your Python code
 and the CBF file.</p>
 <h2 id="the-problem-class-dual-form">The problem class: dual form<a class="headerlink" href="#the-problem-class-dual-form" title="Permanent link">&para;</a></h2>
-<p><code>misdp</code> writes every problem in <em>dual form</em>: scalar variables <code>x_1, ..., x_n</code> and
+<p>The framework writes every problem in <em>dual form</em>: scalar variables <code>x_1, ..., x_n</code> and
 constraints that are affine in them.</p>
 <div class="highlight"><pre><span></span><code>min or max   Σ_j c_j x_j + c_0
 s.t.         a_i · x + b_i ∈ K_i          for every row i, K_i ∈ {= 0, ≥ 0, ≤ 0}
@@ -716,7 +716,7 @@ s.t.         a_i · x + b_i ∈ K_i          for every row i, K_i ∈ {= 0, ≥ 
 <code>L=</code>, <code>L+</code>, <code>L-</code>, and the PSD blocks are <code>PSDCON</code> with <code>HCOORD</code> and <code>DCOORD</code>.</p>
 <p>Why dual form only? CBF can mark only scalar variables as integer, so an integer matrix
 must be built from integer scalars anyway. SCIP-SDP also converts matrix variables
-(<code>PSDVAR</code>) to scalars internally. <code>misdp</code> therefore never writes <code>PSDVAR</code>.</p>
+(<code>PSDVAR</code>) to scalars internally. The framework therefore never writes <code>PSDVAR</code>.</p>
 <h2 id="matrix-variables-are-containers-of-scalars">Matrix variables are containers of scalars<a class="headerlink" href="#matrix-variables-are-containers-of-scalars" title="Permanent link">&para;</a></h2>
 <p>A matrix variable of size <code>n</code> is a symmetric container of <code>n(n+1)/2</code> scalar variables, one
 per entry of the lower triangle, created row by row:</p>
@@ -764,7 +764,7 @@ that has a 1 at its position (two positions off the diagonal).</p>
 </tbody>
 </table>
 <p><code>A - B &gt;&gt; 0</code> means <code>(A - B) &gt;&gt; 0</code>, because <code>&gt;&gt;</code> binds weaker than <code>+</code> and <code>-</code>.</p>
-<p>A chained comparison such as <code>0 &lt;= x &lt;= 1</code> does not work in Python the way it reads; <code>misdp</code>
+<p>A chained comparison such as <code>0 &lt;= x &lt;= 1</code> does not work in Python the way it reads; the framework
 raises <code>ChainedComparisonError</code> instead of silently dropping one side:</p>
 <div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
 <span class="k">try</span><span class="p">:</span>
@@ -790,7 +790,7 @@ stubs.</p>
 <p>Every variable and constraint has a name. Names start with an ASCII letter or underscore
 and contain only ASCII letters, digits and underscores. Variable names are unique across
 scalar, vector and matrix variables, and constraint names are unique among the constraints.
-When you leave them out, <code>misdp</code> uses <code>x0</code>, <code>x1</code>, ... for
+When you leave them out, the framework uses <code>x0</code>, <code>x1</code>, ... for
 scalars, <code>v0</code>, <code>X0</code>, ... for vectors and matrices, and <code>c0</code>, <code>psd0</code>, ... for constraints.</p>
 <p><code>m.add_constraint(...)</code> with a <code>name</code> (or <code>latex</code>) creates a <em>constraint group</em>, also for a single
 constraint. With several constraints the members are called <code>name[0]</code>, <code>name[1]</code>, ..., and the group keeps the <code>latex</code>
@@ -826,7 +826,7 @@ representation</em> (IR), the class <code>misdp.ProblemIR</code>:</p>
 <span class="k">assert</span> <span class="n">text</span> <span class="o">==</span> <span class="n">m</span><span class="o">.</span><span class="n">to_cbf</span><span class="p">()</span>  <span class="c1"># the same file as the model writes</span>
 </code></pre></div>
 <h2 id="annotations">Annotations<a class="headerlink" href="#annotations" title="Permanent link">&para;</a></h2>
-<p>CBF has no place for names or structure, so <code>misdp</code> stores them in comment lines at the top
+<p>CBF has no place for names or structure, so the framework stores them in comment lines at the top
 of the file, before <code>VER</code>:</p>
 <div class="highlight"><pre><span></span><code># misdp-cbf 1
 # misdp-model {"name": "beispiel_a", "sense": "MIN", "has_objective": true}

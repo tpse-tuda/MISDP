@@ -27,7 +27,7 @@
     
     
       
-        <title>Tutorial - misdp</title>
+        <title>Tutorial - MISDP Modeling Framework</title>
       
     
     
@@ -80,7 +80,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="misdp" class="md-header__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-header__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,7 +94,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            misdp
+            MISDP Modeling Framework
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -190,13 +190,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="misdp" class="md-nav__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-nav__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    misdp
+    MISDP Modeling Framework
   </label>
   
     <div class="md-nav__source">
@@ -560,7 +560,7 @@
 <p>This tutorial builds three models step by step: the stable set example of the project
 slides, Beispiel A, and Max-Cut. All three are also in the example collection
 <code>misdp.examples</code> (see <a href="#example-collection">Example collection</a> at the end). Install
-<code>misdp</code> first (<a href="../getting-started/">Getting started</a>).</p>
+the MISDP Modeling Framework first (<a href="../getting-started/">Getting started</a>).</p>
 <p>Each section is one Python script; run the code blocks of a section in order.</p>
 <h2 id="stable-set-matrix-variables-and-constraint-groups">Stable set: matrix variables and constraint groups<a class="headerlink" href="#stable-set-matrix-variables-and-constraint-groups" title="Permanent link">&para;</a></h2>
 <p>The minimal example of the project slides works on a graph <code>G = (V, E)</code>. It looks for a
@@ -571,7 +571,7 @@ s.t.  X ⪰ 0
       X_uv = 0         for every edge {u, v} in E
       X ∈ {0, 1}^(n×n) symmetric
 </code></pre></div>
-<p>In <code>misdp</code> the model reads almost like the formula. The graph is the path 0–1–2:</p>
+<p>In the MISDP Modeling Framework the model reads almost like the formula. The graph is the path 0–1–2:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
 
 <span class="n">E</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
@@ -606,7 +606,7 @@ s.t.  X ⪰ 0
 The identity matrix <code>X = I</code> satisfies every constraint for every graph, so the optimum
 of this model is the number of nodes (here 3), not the size of the largest stable set
 (here 2). An exact formulation needs <code>rank(X) = 1</code>; rank-1 constraints are out of scope
-for <code>misdp</code>. The example stays because it shows the modeling features in a few lines.</p>
+for the framework. The example stays because it shows the modeling features in a few lines.</p>
 </blockquote>
 <h2 id="beispiel-a-matrices-from-variables-and-numbers">Beispiel A: matrices from variables and numbers<a class="headerlink" href="#beispiel-a-matrices-from-variables-and-numbers" title="Permanent link">&para;</a></h2>
 <p>Beispiel A comes from the project briefing. It has two integer variables and one 2×2
@@ -644,7 +644,7 @@ expression:</p>
 <span class="k">assert</span> <span class="n">paper_form</span><span class="o">.</span><span class="n">to_cbf</span><span class="p">()</span> <span class="o">==</span> <span class="n">beispiel_a</span><span class="o">.</span><span class="n">to_cbf</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Both forms give the same CBF file."</span><span class="p">)</span>
 </code></pre></div>
-<p>Both models give the same file: <code>misdp</code> stores every matrix expression as one coefficient
+<p>Both models give the same file: the framework stores every matrix expression as one coefficient
 matrix per variable plus a constant matrix, which is exactly the LMI form that CBF uses.</p>
 <p>The optimum is 4. Without integrality it would be 3 (at <code>y1 = y2 = 1.5</code>): the matrix is
 positive semidefinite exactly when <code>y1, y2 &gt;= 0</code> and <code>y1 * y2 &gt;= 2.25</code>, and the best

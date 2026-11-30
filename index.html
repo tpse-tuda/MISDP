@@ -25,7 +25,7 @@
     
     
       
-        <title>misdp</title>
+        <title>MISDP Modeling Framework</title>
       
     
     
@@ -62,7 +62,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#misdp" class="md-skip">
+        <a href="#misdp-modeling-framework" class="md-skip">
           Skip to content
         </a>
       
@@ -78,7 +78,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="." title="misdp" class="md-header__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href="." title="MISDP Modeling Framework" class="md-header__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -92,7 +92,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            misdp
+            MISDP Modeling Framework
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -188,13 +188,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="." title="misdp" class="md-nav__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href="." title="MISDP Modeling Framework" class="md-nav__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    misdp
+    MISDP Modeling Framework
   </label>
   
     <div class="md-nav__source">
@@ -488,9 +488,10 @@
   
 
 
-<h1 id="misdp">misdp<a class="headerlink" href="#misdp" title="Permanent link">&para;</a></h1>
-<p><code>misdp</code> is a Python library for modeling <strong>mixed-integer semidefinite programs</strong> (MISDPs).
-You write a model in Python almost as it appears in a paper; <code>misdp</code> checks it and writes a
+<h1 id="misdp-modeling-framework">MISDP Modeling Framework<a class="headerlink" href="#misdp-modeling-framework" title="Permanent link">&para;</a></h1>
+<p>The MISDP Modeling Framework (Python package <code>misdp</code>) is a library for modeling
+<strong>mixed-integer semidefinite programs</strong> (MISDPs). You write a model in Python almost as it
+appears in a paper; the framework checks it and writes a
 <a href="http://cblib.zib.de/doc/format2.pdf">CBF version 2</a> file that the
 <a href="https://github.com/scipopt/SCIP-SDP">SCIP-SDP</a> solver reads directly.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
@@ -503,12 +504,12 @@ You write a model in Python almost as it appears in a paper; <code>misdp</code> 
 <span class="n">m</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
 </code></pre></div>
 <blockquote>
-<p><strong>Version 0.1.0, the first core version.</strong> <code>misdp</code> is under active development; the
+<p><strong>Version 0.1.0, the first core version.</strong> The framework is under active development; the
 CBF reader, the command line and more examples follow in the next releases.</p>
 </blockquote>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="getting-started/">Getting started</a>: install <code>misdp</code> and write your first model.</li>
+<li><a href="getting-started/">Getting started</a>: install the framework and write your first model.</li>
 <li><a href="tutorial/">Tutorial</a>: stable set, Beispiel A and Max-Cut step by step.</li>
 <li><a href="concepts/">Concepts</a>: dual form, matrix variables, and the path from your code to the
   file.</li>
@@ -516,7 +517,7 @@ CBF reader, the command line and more examples follow in the next releases.</p>
 <li><a href="api/">API reference</a>: the everyday syntax at a glance, then the full parameter
   lists (in Python, <code>help(ms.Model)</code> shows the same text).</li>
 </ul>
-<p><code>misdp</code> is licensed under the Apache License 2.0.</p>
+<p>The MISDP Modeling Framework is licensed under the Apache License 2.0.</p>
 
 
 

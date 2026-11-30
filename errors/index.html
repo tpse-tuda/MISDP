@@ -27,7 +27,7 @@
     
     
       
-        <title>Error reference - misdp</title>
+        <title>Error reference - MISDP Modeling Framework</title>
       
     
     
@@ -80,7 +80,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="misdp" class="md-header__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-header__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,7 +94,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            misdp
+            MISDP Modeling Framework
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -190,13 +190,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="misdp" class="md-nav__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-nav__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    misdp
+    MISDP Modeling Framework
   </label>
   
     <div class="md-nav__source">
@@ -1144,13 +1144,13 @@ model is compiled, which <code>compile()</code>, <code>to_cbf()</code> and <code
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">err</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">err</span><span class="o">.</span><span class="n">hint</span><span class="p">)</span>
 <span class="go">InvalidVTypeError | y | Use 'continuous', 'integer' or 'binary'.</span>
 </code></pre></div>
-<p><strong>What to do:</strong> catch <code>ms.MisdpError</code> where your program can recover from any <code>misdp</code>
+<p><strong>What to do:</strong> catch <code>ms.MisdpError</code> where your program can recover from any framework
 error, for example to report it and go on with the next model. Catch a subclass when only
 that problem is expected.</p>
 <p>Operator mistakes raise a <code>MisdpError</code> too: products of variables, divisions by variables
 and powers with variables give a <code>NonlinearExpressionError</code> (<code>y * y</code>, <code>X @ X</code>, <code>2 / x</code>,
 <code>y ** 2</code>), shapes that do not fit give a <code>DimensionError</code> (<code>X + y</code>, <code>y &gt;= np.ones(3)</code>,
-<code>x &gt;&gt; 0</code>), and operators <code>misdp</code> does not support give an <code>UnsupportedConstruct</code> (<code>2 * y</code>
+<code>x &gt;&gt; 0</code>), and operators the framework does not support give an <code>UnsupportedConstruct</code> (<code>2 * y</code>
 on a vector variable, <code>x &lt; 1</code>, <code>x // 2</code>, <code>abs(x)</code>, <code>x + 1j</code>, and <code>&amp;</code>, <code>|</code>, <code>~</code> or
 arithmetic on constraints, such as <code>(x &lt;= 1) | (x &gt;= 3)</code>). Python's own <code>TypeError</code>
 remains for operands of other types, such as <code>x + "a"</code>, <code>x + None</code>, <code>x + True</code> and
@@ -1203,7 +1203,7 @@ the symmetric part, use <code>(A + A.T) / 2</code>. With <code>ms.matrix</code>,
 <p>An operation would make the model nonlinear: a product of two expressions that both
 contain variables (<code>x * y</code>), a division by an expression with variables (<code>2 / x</code>), or a
 power with a variable on either side (<code>x ** 2</code>, <code>2 ** x</code>). It is raised when the
-expression is built. The only power <code>misdp</code> accepts is <code>** 1</code>: of a variable or scalar
+expression is built. The only power the framework accepts is <code>** 1</code>: of a variable or scalar
 expression it gives a scalar expression, of a matrix variable or matrix expression
 (<code>X ** 1</code>) a matrix expression. A vector variable supports no operators except <code>@</code>, so
 <code>v ** 1</code> raises the <a href="#unsupportedconstruct"><code>UnsupportedConstruct</code></a> that names that.
@@ -1254,7 +1254,7 @@ Variables share one set of names; constraints and groups share another.</p>
 <span class="c">...</span>
 <span class="gr">misdp.errors.DuplicateNameError</span>: <span class="n">Variable 'x': the name is already used by a variable. Choose a different name.</span>
 </code></pre></div>
-<p><strong>What to do:</strong> give every variable its own name, or leave the name out and let <code>misdp</code>
+<p><strong>What to do:</strong> give every variable its own name, or leave the name out and let the framework
 choose one. To change a variable you already have, keep it and call <code>m.set_vtype(x,
 "integer")</code> or <code>m.set_bounds(...)</code> instead of adding it again.</p>
 <h3 id="invalidnameerror"><code>InvalidNameError</code><a class="headerlink" href="#invalidnameerror" title="Permanent link">&para;</a></h3>
@@ -1351,7 +1351,7 @@ a bound must not be NaN. Rescale data that overflows.</p>
 variables runs at all, for example that a loop does not run over empty data.</p>
 <h3 id="unsupportedconstruct"><code>UnsupportedConstruct</code><a class="headerlink" href="#unsupportedconstruct" title="Permanent link">&para;</a></h3>
 <p>Valid Python that has no meaning in an MISDP, most often a <code>!=</code> constraint. Other
-triggers: an operator <code>misdp</code> does not support (see <a href="#misdperror"><code>MisdpError</code></a>), such as
+triggers: an operator the framework does not support (see <a href="#misdperror"><code>MisdpError</code></a>), such as
 <code>x &lt; 1</code> or <code>(x - x + 2) ** 2</code>, <code>add_constraint()</code> given something that is not a
 constraint, a constraint as objective, a <code>sense</code> other than <code>"min"</code> or <code>"max"</code>, or an
 argument of the wrong type.</p>
@@ -1391,7 +1391,7 @@ is easier to build the problem with <code>ms.Model</code> and call <code>compile
 output of <code>ProblemIR.to_dict()</code>.</p>
 <h2 id="warnings">Warnings<a class="headerlink" href="#warnings" title="Permanent link">&para;</a></h2>
 <p>A warning does not stop your program: Python prints it and the code goes on. To see a
-warning as an error with a traceback, as in the examples below, turn <code>misdp</code> warnings into
+warning as an error with a traceback, as in the examples below, turn the framework's warnings into
 errors. The examples on this page run this way, and it is a good setting for your own
 tests too:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="n">ms</span><span class="o">.</span><span class="n">MisdpWarning</span><span class="p">)</span>
@@ -1399,7 +1399,7 @@ tests too:</p>
 <h3 id="misdpwarning"><code>MisdpWarning</code><a class="headerlink" href="#misdpwarning" title="Permanent link">&para;</a></h3>
 <p>The base class of all warnings, so one filter covers them all:
 <code>warnings.simplefilter("error", ms.MisdpWarning)</code> makes them errors, and
-<code>warnings.filterwarnings("ignore", category=ms.MisdpWarning)</code> hides them. <code>misdp</code> also
+<code>warnings.filterwarnings("ignore", category=ms.MisdpWarning)</code> hides them. The framework also
 issues plain <code>MisdpWarning</code> for problems that need no class of their own, for example a
 PSD constraint without variables. It is written unchanged, but SCIP-SDP 4.4.0 refuses to
 read a file with such a block:</p>
@@ -1447,7 +1447,7 @@ you replaced it on purpose, ignore the warning.</p>
 <p><strong>What to do:</strong> call <code>m.optimize(...)</code> or <code>m.optimize(..., sense="max")</code>. For a feasibility
 problem on purpose, write <code>m.optimize(0)</code>; that says so and stops the warning.</p>
 <h3 id="boundsroundedwarning"><code>BoundsRoundedWarning</code><a class="headerlink" href="#boundsroundedwarning" title="Permanent link">&para;</a></h3>
-<p>An integer or binary variable got fractional bounds; <code>misdp</code> rounded them inward.</p>
+<p>An integer or binary variable got fractional bounds; the framework rounded them inward.</p>
 <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mf">3.7</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>

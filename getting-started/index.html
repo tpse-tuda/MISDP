@@ -27,7 +27,7 @@
     
     
       
-        <title>Getting started - misdp</title>
+        <title>Getting started - MISDP Modeling Framework</title>
       
     
     
@@ -80,7 +80,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="misdp" class="md-header__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-header__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -94,7 +94,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            misdp
+            MISDP Modeling Framework
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -190,13 +190,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="misdp" class="md-nav__button md-logo" aria-label="misdp" data-md-component="logo">
+    <a href=".." title="MISDP Modeling Framework" class="md-nav__button md-logo" aria-label="MISDP Modeling Framework" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    misdp
+    MISDP Modeling Framework
   </label>
   
     <div class="md-nav__source">
@@ -582,15 +582,15 @@
 <p>This page takes you from an empty folder to your first CBF file in about five minutes.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <p>You need Python 3.12 or newer and <a href="https://git-scm.com">git</a> (pip uses it to download
-<code>misdp</code>). <code>misdp</code> depends only on <code>numpy</code> and <code>scipy</code>; pip installs them for you.</p>
-<p>Create a virtual environment and install <code>misdp</code> from GitHub:</p>
+<code>misdp</code>). The package depends only on <code>numpy</code> and <code>scipy</code>; pip installs them for you.</p>
+<p>Create a virtual environment and install the MISDP Modeling Framework (package <code>misdp</code>) from GitHub:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.1.0"</span>
 </code></pre></div>
 <p>On Windows, create the environment with <code>py -3.12 -m venv .venv</code> (or <code>-3.13</code>) and
 activate it with <code>.venv\Scripts\activate</code> instead. Plain <code>py</code> takes the newest installed
-Python, which may be newer than the versions misdp is tested with; <code>py -0p</code> lists the
+Python, which may be newer than the versions the framework is tested with; <code>py -0p</code> lists the
 installed ones. If PowerShell says that running scripts is disabled, run
 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, or use the Command Prompt.
 Inside the activated environment, <code>python</code> is the environment's Python on every system.
@@ -678,7 +678,7 @@ matrix entries. A <code>HCOORD</code> line <code>0 1 1 1 1.0</code> reads: PSD c
 matrix entry (1, 1), coefficient 1.0. Only the lower triangle (row ≥ column) is stored.
 The <a href="../concepts/">Concepts</a> page explains the dual form behind this layout.</p>
 <h2 id="solve-it">Solve it<a class="headerlink" href="#solve-it" title="Permanent link">&para;</a></h2>
-<p><code>misdp</code> does not solve problems; <a href="https://github.com/scipopt/SCIP-SDP">SCIP-SDP</a> does,
+<p>The framework does not solve problems; <a href="https://github.com/scipopt/SCIP-SDP">SCIP-SDP</a> does,
 and it is installed separately (see the build instructions in its repository). With
 SCIP-SDP installed, run:</p>
 <div class="highlight"><pre><span></span><code>scipsdp<span class="w"> </span>-c<span class="w"> </span><span class="s2">"read beispiel_a.cbf optimize display solution quit"</span>
