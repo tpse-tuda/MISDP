@@ -326,7 +326,7 @@ def _check_reader_limit(ir: ProblemIR, rows: int) -> None:
                 f"Model '{ir.name}': the file would hold {count} {what}, more than "
                 f"misdp supports ({limit}).",
                 element=ir.name,
-                hint="make the model smaller.",
+                hint="Make the model smaller.",
             )
 
 

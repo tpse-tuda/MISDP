@@ -26,6 +26,8 @@ dev = [
     "mypy>=2.4",
     "cvxpy>=1.9",
     "networkx>=3.7",
+    "mkdocs-material>=9.8",
+    "mkdocstrings[python]>=1.0",
 ]
 
 [tool.hatch.version]

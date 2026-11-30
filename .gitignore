@@ -20,6 +20,9 @@ venv/
 coverage.xml
 htmlcov/
 
+# MkDocs build output
+site/
+
 # Editors and OS
 .idea/
 .vscode/

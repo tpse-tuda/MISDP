@@ -1,8 +1,7 @@
 """Intermediate representation (IR) of an MISDP.
 
 The IR is the fixed interface between all packages of misdp.
-The canonicalizer produces it, the CBF reader produces it, and every exporter
-(CBF writer, LaTeX, Python code generator, model rebuild) only reads it.
+The canonicalizer (``Model.compile``) produces it, and the CBF writer only reads it.
 
 All classes are frozen dataclasses that hold tuples, so an IR never changes after
 it is built. The IR describes the problem in dual form:
@@ -271,7 +270,7 @@ class ProblemIR:
         matching entry names (I6); group indices are valid and each row or block is
         in at most one group (I7); a feasibility problem has no objective data
         (I8); PSD blocks and matrix variables have size at least 1, and a PSD block
-        at most 1413, the largest that the CBF reader accepts (I9); rows are
+        at most 1413, the largest that a CBF file of misdp holds (I9); rows are
         grouped by cone in the order ``L=``, ``L+``, ``L-`` (I10).
 
         All problems are collected before raising. Each problem starts with the

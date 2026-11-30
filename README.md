@@ -1,7 +1,7 @@
 # misdp
 
-> **Early version (0.1.0).** `misdp` is under active development. The reader, the command
-> line and the documentation site follow in the next releases.
+> **Early version (0.1.0).** `misdp` is under active development. The reader and the
+> command line follow in the next releases.
 
 `misdp` is a Python library for modeling mixed-integer semidefinite programs (MISDPs).
 Researchers write a model in Python almost as it appears in a paper; `misdp` validates it and
@@ -67,6 +67,14 @@ and `m.to_cbf()` returns the file content as a string. `help(ms.Model)` shows th
 More examples are in `misdp.examples`: Beispiel A, stable set and Max-Cut, each with its
 LaTeX formulation and known optimum.
 
+## Documentation
+
+The pages in [`docs/`](docs/index.md) can be read here on GitHub: [getting started](docs/getting-started.md),
+a [tutorial](docs/tutorial.md), [concepts](docs/concepts.md) and an
+[error reference](docs/errors.md). The documentation site adds the API reference
+generated from the docstrings; build it from a clone with `mkdocs serve` or
+`mkdocs build --strict` (after `python -m pip install -e ".[dev]"`).
+
 ## Development setup
 
 ```bash
@@ -79,7 +87,7 @@ pytest
 ```
 
 The checks: `pytest`, `pytest --doctest-modules src`, `ruff check .`,
-`ruff format --check .` and `mypy`. Tests marked `scipsdp` run the examples through
+`ruff format --check .`, `mypy` and `mkdocs build --strict`. Tests marked `scipsdp` run the examples through
 SCIP-SDP; they skip unless the binary is on `PATH` or in the environment variable
 `MISDP_SCIPSDP`.
 
