@@ -1,0 +1,1561 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Model mixed-integer semidefinite programs in Python and export them as CBF files.">
+      
+      
+      
+      
+        <link rel="prev" href="../concepts/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Error reference - misdp</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#error-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="misdp" class="md-header__button md-logo" aria-label="misdp" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            misdp
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Error reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tpse-tuda/MISDP" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="misdp" class="md-nav__button md-logo" aria-label="misdp" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    misdp
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tpse-tuda/MISDP" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#catching-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catching errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Catching errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misdperror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MisdpError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modeling-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modeling errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modeling errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modelingerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModelingError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dimensionerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DimensionError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonsymmetricmatrixerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NonSymmetricMatrixError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonlinearexpressionerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NonlinearExpressionError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalidboundserror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InvalidBoundsError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalidvtypeerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InvalidVTypeError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duplicatenameerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DuplicateNameError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalidnameerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InvalidNameError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#indexoutofrangeerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IndexOutOfRangeError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelmismatcherror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModelMismatchError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infeasibleconstantconstrainterror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InfeasibleConstantConstraintError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chainedcomparisonerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChainedComparisonError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonfinitecoefficienterror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NonFiniteCoefficientError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emptymodelerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EmptyModelError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unsupportedconstruct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnsupportedConstruct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-data-ir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem data (IR)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem data (IR)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#irvalidationerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IRValidationError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warnings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Warnings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misdpwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MisdpWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objectivereplacedwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ObjectiveReplacedWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noobjectivewarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoObjectiveWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundsroundedwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BoundsRoundedWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trivialconstraintwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TrivialConstraintWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericswarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NumericsWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#catching-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catching errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Catching errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misdperror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MisdpError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modeling-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modeling errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modeling errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modelingerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModelingError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dimensionerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DimensionError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonsymmetricmatrixerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NonSymmetricMatrixError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonlinearexpressionerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NonlinearExpressionError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalidboundserror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InvalidBoundsError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalidvtypeerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InvalidVTypeError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duplicatenameerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DuplicateNameError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalidnameerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InvalidNameError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#indexoutofrangeerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IndexOutOfRangeError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelmismatcherror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ModelMismatchError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infeasibleconstantconstrainterror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InfeasibleConstantConstraintError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chainedcomparisonerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChainedComparisonError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonfinitecoefficienterror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NonFiniteCoefficientError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emptymodelerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EmptyModelError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unsupportedconstruct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnsupportedConstruct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-data-ir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem data (IR)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem data (IR)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#irvalidationerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IRValidationError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warnings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Warnings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misdpwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MisdpWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objectivereplacedwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ObjectiveReplacedWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noobjectivewarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoObjectiveWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundsroundedwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BoundsRoundedWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trivialconstraintwarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TrivialConstraintWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericswarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NumericsWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="error-reference">Error reference<a class="headerlink" href="#error-reference" title="Permanent link">&para;</a></h1>
+<p>This page lists the exceptions and warnings that this release raises, with a short example that
+triggers it and what to do about it. All of them are available as <code>ms.&lt;Name&gt;</code> and in
+<code>misdp.errors</code>.</p>
+<ul>
+<li>Every error on this page is a subclass of <a href="#misdperror"><code>MisdpError</code></a>, so one
+  <code>except ms.MisdpError</code> catches all of them, operator mistakes such as <code>y * y</code>
+  included (see <a href="#misdperror">below</a>).</li>
+<li>Every warning is a subclass of <a href="#misdpwarning"><code>MisdpWarning</code></a>.</li>
+<li>Messages follow the pattern <code>&lt;Kind&gt; '&lt;name&gt;': &lt;what is wrong&gt;.</code>, often followed by a hint
+  that says how to fix it.</li>
+</ul>
+<p>The examples are Python sessions. They start with:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
+</code></pre></div>
+<p>Most errors are raised as soon as you write the faulty line. Some are raised only when the
+model is compiled, which <code>compile()</code>, <code>to_cbf()</code> and <code>write()</code> all do first. The entries say which.</p>
+<h2 id="catching-errors">Catching errors<a class="headerlink" href="#catching-errors" title="Permanent link">&para;</a></h2>
+<h3 id="misdperror"><code>MisdpError</code><a class="headerlink" href="#misdperror" title="Permanent link">&para;</a></h3>
+<p>The base class of all errors. Besides the message, every error has three attributes:</p>
+<ul>
+<li><code>message</code>: the message without the hint;</li>
+<li><code>element</code>: the name of the variable, constraint or model the error is about (or
+  <code>None</code>);</li>
+<li><code>hint</code>: how to fix it (or <code>None</code>).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"int"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">ms</span><span class="o">.</span><span class="n">MisdpError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">err</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">err</span><span class="o">.</span><span class="n">hint</span><span class="p">)</span>
+<span class="go">InvalidVTypeError | y | Use 'continuous', 'integer' or 'binary'.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> catch <code>ms.MisdpError</code> where your program can recover from any <code>misdp</code>
+error, for example to report it and go on with the next model. Catch a subclass when only
+that problem is expected.</p>
+<p>Operator mistakes raise a <code>MisdpError</code> too: products of variables, divisions by variables
+and powers with variables give a <code>NonlinearExpressionError</code> (<code>y * y</code>, <code>X @ X</code>, <code>2 / x</code>,
+<code>y ** 2</code>), shapes that do not fit give a <code>DimensionError</code> (<code>X + y</code>, <code>y &gt;= np.ones(3)</code>,
+<code>x &gt;&gt; 0</code>), and operators <code>misdp</code> does not support give an <code>UnsupportedConstruct</code> (<code>2 * y</code>
+on a vector variable, <code>x &lt; 1</code>, <code>x // 2</code>, <code>abs(x)</code>, <code>x + 1j</code>, and <code>&amp;</code>, <code>|</code>, <code>~</code> or
+arithmetic on constraints, such as <code>(x &lt;= 1) | (x &gt;= 3)</code>). Python's own <code>TypeError</code>
+remains for operands of other types, such as <code>x + "a"</code>, <code>x + None</code>, <code>x + True</code> and
+<code>x + Decimal(1)</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_vars</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">y</span> <span class="o">*</span> <span class="n">y</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">ms</span><span class="o">.</span><span class="n">MisdpError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">err</span><span class="o">.</span><span class="n">element</span><span class="p">)</span>
+<span class="go">NonlinearExpressionError | y * y</span>
+</code></pre></div>
+<h2 id="modeling-errors">Modeling errors<a class="headerlink" href="#modeling-errors" title="Permanent link">&para;</a></h2>
+<p>These come from building a model with the Python API.</p>
+<h3 id="modelingerror"><code>ModelingError</code><a class="headerlink" href="#modelingerror" title="Permanent link">&para;</a></h3>
+<p>The base class of all errors in this section, so <code>except ms.ModelingError</code> catches each
+of them.</p>
+<h3 id="dimensionerror"><code>DimensionError</code><a class="headerlink" href="#dimensionerror" title="Permanent link">&para;</a></h3>
+<p>Sizes or shapes do not fit together, most often a matrix expression combined with a
+matrix of another size.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_matrix_var</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">X</span> <span class="o">&gt;&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.DimensionError</span>: <span class="n">PSD constraint 'X &gt;&gt; 3x3 array': sizes differ (2x2 and 3x3).</span>
+</code></pre></div>
+<p><strong>What to do:</strong> make both sides the same <code>n x n</code> size, here <code>np.eye(2)</code>. To compare a
+matrix with a scalar <code>x</code>, write <code>x * np.eye(n)</code>; only the number <code>0</code> stands for the zero
+matrix. Other triggers: comparing matrices with <code>==</code>, <code>&lt;=</code> or <code>&gt;=</code> (use <code>&gt;&gt;</code> or <code>&lt;&lt;</code>), a
+matrix or vector as objective (reduce it with <code>ms.trace</code>, <code>ms.inner</code> or <code>y.sum()</code>), and
+<code>ms.matrix</code> with rows that do not form a square.</p>
+<h3 id="nonsymmetricmatrixerror"><code>NonSymmetricMatrixError</code><a class="headerlink" href="#nonsymmetricmatrixerror" title="Permanent link">&para;</a></h3>
+<p>A numeric array in a matrix expression or PSD constraint, or the entries passed to
+<code>ms.matrix</code>, are not symmetric.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_matrix_var</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">X</span> <span class="o">&gt;&gt;</span> <span class="n">A</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.NonSymmetricMatrixError</span>: <span class="n">PSD constraint 'X &gt;&gt; 2x2 array': the array is not symmetric; the largest asymmetry is at position (0, 1): 2 against 0 at (1, 0). ...</span>
+</code></pre></div>
+<p><strong>What to do:</strong> pass a symmetric matrix. If the difference is rounding noise, or you meant
+the symmetric part, use <code>(A + A.T) / 2</code>. With <code>ms.matrix</code>, write the same expression at
+<code>[i][j]</code> and <code>[j][i]</code>. Entries may differ by at most <code>1e-9 * max(1, max |A|)</code>.</p>
+<h3 id="nonlinearexpressionerror"><code>NonlinearExpressionError</code><a class="headerlink" href="#nonlinearexpressionerror" title="Permanent link">&para;</a></h3>
+<p>An operation would make the model nonlinear: a product of two expressions that both
+contain variables (<code>x * y</code>), a division by an expression with variables (<code>2 / x</code>), or a
+power with a variable on either side (<code>x ** 2</code>, <code>2 ** x</code>). It is raised when the
+expression is built. The only power <code>misdp</code> accepts is <code>** 1</code>: of a variable or scalar
+expression it gives a scalar expression, of a matrix variable or matrix expression
+(<code>X ** 1</code>) a matrix expression. A vector variable supports no operators except <code>@</code>, so
+<code>v ** 1</code> raises the <a href="#unsupportedconstruct"><code>UnsupportedConstruct</code></a> that names that.
+Other powers without variables, such as <code>(x - x + 2) ** 2</code> where the variables cancel,
+raise an <a href="#unsupportedconstruct"><code>UnsupportedConstruct</code></a> instead; compute such powers
+with plain numbers.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"y"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.NonlinearExpressionError</span>: <span class="n">Expression 'x * y': nonlinear expressions are not supported. Multiply and divide expressions only by numbers. ...</span>
+</code></pre></div>
+<p><strong>What to do:</strong> multiply and divide expressions only by numbers. A product of variables
+needs an extra variable and linearization constraints (for binaries, McCormick
+inequalities). A square such as <code>t &gt;= x**2</code> can often be written as a PSD constraint:
+<code>m.add_constraint(ms.matrix([[t, x], [x, 1]]) &gt;&gt; 0)</code>.</p>
+<h3 id="invalidboundserror"><code>InvalidBoundsError</code><a class="headerlink" href="#invalidboundserror" title="Permanent link">&para;</a></h3>
+<p>The bounds of a variable leave no valid value, most often a lower bound above the upper
+bound.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.InvalidBoundsError</span>: <span class="n">Variable 'x': lower bound 5 is greater than upper bound 1.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> check the order of <code>lb</code> and <code>ub</code>. For a variable without a bound, leave
+<code>lb</code> or <code>ub</code> out or pass <code>-math.inf</code> or <code>math.inf</code>. Also raised for a bound that is not a
+number, binary bounds outside [0, 1], and integer bounds with no integer between them.</p>
+<h3 id="invalidvtypeerror"><code>InvalidVTypeError</code><a class="headerlink" href="#invalidvtypeerror" title="Permanent link">&para;</a></h3>
+<p><code>vtype</code> is not exactly one of <code>"continuous"</code>, <code>"integer"</code> or <code>"binary"</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"int"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.InvalidVTypeError</span>: <span class="n">Variable 'y': invalid variable type 'int'. Use 'continuous', 'integer' or 'binary'.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> spell the type out in lower case. Short forms such as <code>"int"</code> and Python
+types such as <code>int</code> are not accepted.</p>
+<h3 id="duplicatenameerror"><code>DuplicateNameError</code><a class="headerlink" href="#duplicatenameerror" title="Permanent link">&para;</a></h3>
+<p>A name is already used in the model, or a label list contains the same label twice.
+Variables share one set of names; constraints and groups share another.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x2</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.DuplicateNameError</span>: <span class="n">Variable 'x': the name is already used by a variable. Choose a different name.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> give every variable its own name, or leave the name out and let <code>misdp</code>
+choose one. To change a variable you already have, keep it and call <code>m.set_vtype(x,
+"integer")</code> or <code>m.set_bounds(...)</code> instead of adding it again.</p>
+<h3 id="invalidnameerror"><code>InvalidNameError</code><a class="headerlink" href="#invalidnameerror" title="Permanent link">&para;</a></h3>
+<p>A name is not an ASCII identifier (letters <code>A-Z</code> and <code>a-z</code>, digits and underscores, not
+starting with a digit; umlauts such as <code>ä</code> or <code>ß</code> are not allowed),
+a name is not a <code>str</code> at all (also the name of a <code>Model</code>, such as <code>ms.Model(1)</code>),
+or a label of a vector or matrix variable is not a valid label.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x[1]"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.InvalidNameError</span>: <span class="n">Variable 'x[1]': invalid name. Names must start with an ASCII letter (A-Z, a-z) or underscore and contain only ASCII letters, digits and underscores.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> use an identifier such as <code>x_1</code>. For indexed variables, create one vector or
+matrix variable, <code>x = m.add_vars(3, "x")</code>, and index it (<code>x[1]</code>) instead of building
+names like <code>"x[1]"</code> yourself.</p>
+<h3 id="indexoutofrangeerror"><code>IndexOutOfRangeError</code><a class="headerlink" href="#indexoutofrangeerror" title="Permanent link">&para;</a></h3>
+<p>An index or label of a vector or matrix variable does not exist.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_vars</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.IndexOutOfRangeError</span>: <span class="n">Vector variable 'y': index 3 is out of range for size 3. Valid labels: 0, 1, 2.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> use one of the labels in the message. A size <code>n</code> gives the labels <code>0</code> to
+<code>n - 1</code>; a variable created with a list of labels accepts exactly those.</p>
+<h3 id="modelmismatcherror"><code>ModelMismatchError</code><a class="headerlink" href="#modelmismatcherror" title="Permanent link">&para;</a></h3>
+<p>Objects from two different models are combined, for example a constraint built from the
+variables of one model is added to another.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m1</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"first"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m2</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"second"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m1</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m2</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.ModelMismatchError</span>: <span class="n">Model 'second': the constraint uses variables of model 'first'. Add each constraint to the model whose variables it uses.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> build each expression, constraint and objective only from variables of the
+model you add it to. A common cause in notebooks: the model was created again, but old
+variables from an earlier cell are still in use. Create the variables again too.</p>
+<h3 id="infeasibleconstantconstrainterror"><code>InfeasibleConstantConstraintError</code><a class="headerlink" href="#infeasibleconstantconstrainterror" title="Permanent link">&para;</a></h3>
+<p>A linear constraint has no variables left (all coefficients are zero or cancel) and is
+false. It is raised when the model is compiled, not when the constraint is added. The
+message shows the constraint moved to the form <code>&lt;constant&gt; &lt;sense&gt; 0</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="mi">0</span> <span class="o">*</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.InfeasibleConstantConstraintError</span>: <span class="n">Constraint 'c': the constraint has no variables and is false (-1 &gt;= 0). ...</span>
+</code></pre></div>
+<p><strong>What to do:</strong> check the data that builds this constraint; often its coefficients are all
+zero by mistake. As written, the model is infeasible, so fix the constraint or drop it. A
+constant constraint that is true is dropped with a
+<a href="#trivialconstraintwarning"><code>TrivialConstraintWarning</code></a>.</p>
+<h3 id="chainedcomparisonerror"><code>ChainedComparisonError</code><a class="headerlink" href="#chainedcomparisonerror" title="Permanent link">&para;</a></h3>
+<p>Python asked a constraint for a truth value. This happens with a chained comparison such
+as <code>0 &lt;= x &lt;= 1</code>, and when a constraint is used in <code>if</code>, <code>and</code>, <code>or</code> or <code>not</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.ChainedComparisonError</span>: <span class="n">Constraint 'x &gt;= 0': a constraint has no truth value; this happens with a chained comparison such as 0 &lt;= x &lt;= 1 or ...</span>
+</code></pre></div>
+<p><strong>What to do:</strong> write the two sides as bounds, <code>m.add_var("x", lb=0, ub=1)</code> when you create
+the variable or <code>m.set_bounds(x, lb=0, ub=1)</code> for an existing one, or as two constraints,
+<code>m.add_constraint([x &gt;= 0, x &lt;= 1])</code>.</p>
+<h3 id="nonfinitecoefficienterror"><code>NonFiniteCoefficientError</code><a class="headerlink" href="#nonfinitecoefficienterror" title="Permanent link">&para;</a></h3>
+<p>An <code>inf</code> or <code>nan</code> reached an expression, a coefficient array or the objective, a NaN
+bound was given, an expression was divided by zero, or a coefficient overflowed to <code>inf</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>  <span class="c1"># e.g. a missing value in a data file</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">cost</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.NonFiniteCoefficientError</span>: <span class="n">Number 'nan': expressions accept only finite numbers. Check the data for inf or nan values.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> clean the input data before you build the model: fill in or drop missing
+values and remove infinite ones (<code>np.isfinite</code> finds them). Infinite bounds are allowed;
+a bound must not be NaN. Rescale data that overflows.</p>
+<h3 id="emptymodelerror"><code>EmptyModelError</code><a class="headerlink" href="#emptymodelerror" title="Permanent link">&para;</a></h3>
+<p>The model has no variables. It is raised when the model is compiled.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.EmptyModelError</span>: <span class="n">Model 'demo': the model has no variables. Add variables with add_var, add_vars or add_matrix_var.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> add at least one variable. In a script, check that the code creating the
+variables runs at all, for example that a loop does not run over empty data.</p>
+<h3 id="unsupportedconstruct"><code>UnsupportedConstruct</code><a class="headerlink" href="#unsupportedconstruct" title="Permanent link">&para;</a></h3>
+<p>Valid Python that has no meaning in an MISDP, most often a <code>!=</code> constraint. Other
+triggers: an operator <code>misdp</code> does not support (see <a href="#misdperror"><code>MisdpError</code></a>), such as
+<code>x &lt; 1</code> or <code>(x - x + 2) ** 2</code>, <code>add_constraint()</code> given something that is not a
+constraint, a constraint as objective, a <code>sense</code> other than <code>"min"</code> or <code>"max"</code>, or an
+argument of the wrong type.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.UnsupportedConstruct</span>: <span class="n">Expression 'x': '!=' constraints are not supported. Use ==, &lt;= or &gt;=. For an integer variable, x != a can be written with a binary variable and two inequalities.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> follow the hint in the message. Use <code>==</code>, <code>&lt;=</code> or <code>&gt;=</code> constraints, give
+<code>add_constraint()</code> only constraints, and pass <code>optimize</code> a scalar linear expression.</p>
+<p>A different cause: the file would be too large. <code>ms.write_cbf</code>,
+<code>to_cbf()</code> and <code>write()</code> refuse a file with more than <code>10**6</code> variables, more than
+<code>10**6</code> constraint rows (bound rows included), or more than <code>10**6</code> lower-triangle
+entries of all PSD blocks together.
+As far as PSD entries go, a single block of size at most 1413 fits (a larger one is
+already an <a href="#irvalidationerror"><code>IRValidationError</code></a>, I9), but two blocks of size 1000 do
+not:</p>
+<div class="highlight"><pre><span></span><code>misdp.errors.UnsupportedConstruct: Model 'big': the file would hold 1001000 PSD block entries (PSDCON), more than misdp supports (1000000). Make the model smaller.
+</code></pre></div>
+<p><strong>What to do:</strong> make the model smaller.</p>
+<h2 id="the-problem-data-ir">The problem data (IR)<a class="headerlink" href="#the-problem-data-ir" title="Permanent link">&para;</a></h2>
+<h3 id="irvalidationerror"><code>IRValidationError</code><a class="headerlink" href="#irvalidationerror" title="Permanent link">&para;</a></h3>
+<p>A <a href="../api/"><code>ProblemIR</code></a> breaks one of its rules. <code>ProblemIR.validate()</code> (which
+<code>write_cbf</code> runs first) collects all problems before it raises; <code>ProblemIR.from_dict</code>
+reports the first wrong field.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">ms</span><span class="o">.</span><span class="n">ProblemIR</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"demo"</span><span class="p">,</span> <span class="s2">"sense"</span><span class="p">:</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"variables"</span><span class="p">:</span> <span class="p">[]})</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.IRValidationError</span>: <span class="n">ProblemIR is invalid (1 problem):</span>
+<span class="x">- from_dict: ir.sense: expected 'MIN' or 'MAX', got 'min'.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> fix the fields the listed problems name; the attribute <code>problems</code> holds
+them as a list. You only meet this error when you build or edit a <code>ProblemIR</code> yourself. It
+is easier to build the problem with <code>ms.Model</code> and call <code>compile()</code>, or to start from the
+output of <code>ProblemIR.to_dict()</code>.</p>
+<h2 id="warnings">Warnings<a class="headerlink" href="#warnings" title="Permanent link">&para;</a></h2>
+<p>A warning does not stop your program: Python prints it and the code goes on. To see a
+warning as an error with a traceback, as in the examples below, turn <code>misdp</code> warnings into
+errors. The examples on this page run this way, and it is a good setting for your own
+tests too:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="n">ms</span><span class="o">.</span><span class="n">MisdpWarning</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="misdpwarning"><code>MisdpWarning</code><a class="headerlink" href="#misdpwarning" title="Permanent link">&para;</a></h3>
+<p>The base class of all warnings, so one filter covers them all:
+<code>warnings.simplefilter("error", ms.MisdpWarning)</code> makes them errors, and
+<code>warnings.filterwarnings("ignore", category=ms.MisdpWarning)</code> hides them. <code>misdp</code> also
+issues plain <code>MisdpWarning</code> for problems that need no class of their own, for example a
+PSD constraint without variables. It is written unchanged, but SCIP-SDP 4.4.0 refuses to
+read a file with such a block:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ir</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.MisdpWarning</span>: <span class="n">PSD constraint 'psd0': the constraint has no variables. It is written unchanged and not checked, ...</span>
+</code></pre></div>
+<p>A PSD constraint whose variable coefficients all have magnitude at most 1e-9 gets a similar
+warning from <code>compile()</code>: SCIP-SDP 4.4.0 drops such values while reading, which leaves a
+block without variables, and then refuses the file. Such coefficients also get a
+<a href="#numericswarning"><code>NumericsWarning</code></a>.</p>
+<p><strong>What to do:</strong> read the message; it says what was ignored or dropped. Here: remove the
+constant constraint (check the matrix yourself, e.g. with <code>numpy.linalg.eigvalsh</code>). For
+a block of tiny coefficients, rescale the constraint or remove it.</p>
+<h3 id="objectivereplacedwarning"><code>ObjectiveReplacedWarning</code><a class="headerlink" href="#objectivereplacedwarning" title="Permanent link">&para;</a></h3>
+<p><code>optimize</code> was called on a model that already has an objective. The last
+call wins.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.ObjectiveReplacedWarning</span>: <span class="n">Model 'demo': the objective 'maximize 2*x' replaces the earlier objective 'minimize x'.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> set the objective once. A second <code>optimize</code> does not add to the first:
+build the whole expression first (for example with <code>ms.quicksum</code>) and pass it once. If
+you replaced it on purpose, ignore the warning.</p>
+<h3 id="noobjectivewarning"><code>NoObjectiveWarning</code><a class="headerlink" href="#noobjectivewarning" title="Permanent link">&para;</a></h3>
+<p>The model has no objective when it is compiled. It is written as a feasibility problem
+(<code>OBJSENSE MIN</code> with a zero objective).</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ir</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.NoObjectiveWarning</span>: <span class="n">Model 'demo': no objective was set; it is written as a feasibility problem (OBJSENSE MIN, zero objective). ...</span>
+</code></pre></div>
+<p><strong>What to do:</strong> call <code>m.optimize(...)</code> or <code>m.optimize(..., sense="max")</code>. For a feasibility
+problem on purpose, write <code>m.optimize(0)</code>; that says so and stops the warning.</p>
+<h3 id="boundsroundedwarning"><code>BoundsRoundedWarning</code><a class="headerlink" href="#boundsroundedwarning" title="Permanent link">&para;</a></h3>
+<p>An integer or binary variable got fractional bounds; <code>misdp</code> rounded them inward.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mf">3.7</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.BoundsRoundedWarning</span>: <span class="n">Variable 'n': fractional bounds [0.5, 3.7] of an integer variable were rounded inward to [1, 3].</span>
+</code></pre></div>
+<p><strong>What to do:</strong> give integer variables whole-number bounds, here <code>lb=1, ub=3</code>. Rounding
+inward allows the same integers, so if the fractional values are what your data says, the
+warning is harmless. If the variable should be continuous, use <code>vtype="continuous"</code>.</p>
+<h3 id="trivialconstraintwarning"><code>TrivialConstraintWarning</code><a class="headerlink" href="#trivialconstraintwarning" title="Permanent link">&para;</a></h3>
+<p>A linear constraint has no variables left (for example because terms cancel) and always
+holds. It is dropped when the model is compiled.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ir</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.TrivialConstraintWarning</span>: <span class="n">Model 'demo': dropped 1 constraint without variables that always hold: 'c0'.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> usually harmless. Check the named constraints: did terms cancel, or did
+coefficients turn out zero when a loop built them? Fix the expression or leave the
+constraint out.</p>
+<h3 id="numericswarning"><code>NumericsWarning</code><a class="headerlink" href="#numericswarning" title="Permanent link">&para;</a></h3>
+<p>A value that SCIP-SDP cannot handle reliably. <code>compile()</code> warns about a coefficient (of a
+constraint or the objective) or a constraint constant with magnitude above 1e8 or a
+nonzero magnitude below 1e-8, such as a big-M constant of 1e9. Bounds and the objective
+constant are not part of this check (<code>ub=1e9</code> is often meant as a big-M bound):</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="mf">1e9</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ir</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.NumericsWarning</span>: <span class="n">Model 'demo': 1 value is outside the range 1e-08 &lt;= |value| &lt;= 1e+08 that SCIP-SDP handles reliably ...</span>
+</code></pre></div>
+<p>SCIP-SDP 4.4.0 drops a nonzero coefficient or constraint constant of magnitude 1e-9 or
+less while reading the file, and says so only in its log
+(<code>ACOORD: Remove 1 coefficients with absolute value less than epsilon = 1e-09.</code>). A row
+of such values, like <code>1e-10 * x &gt;= 1e-10</code>, becomes <code>0 &gt;= 0</code> and constrains nothing:
+minimizing <code>x</code> with <code>lb=0</code> gives 0 instead of 1. Rescaled to <code>x &gt;= 1</code>, it gives 1.</p>
+<p><code>compile()</code> and writing a CBF file also warn about any value written to the file with
+magnitude 1e20 or more, bounds and the objective constant included (for example
+<code>ub=1e20</code>; an infinite bound is not written): SCIP-SDP 4.4.0 reads such values as
+infinite and refuses the file. An objective constant of that size is read, but SCIP-SDP
+then reports a meaningless objective value and status; leave the constant out and add it
+to the result yourself. <code>to_cbf()</code> and <code>write()</code> compile and then write, but Python's
+default warning filter shows this warning only once, because both warnings have the same
+text and point to the same line.</p>
+<p><strong>What to do:</strong> rescale the model so that values stay between 1e-8 and 1e8: change
+units, make big-M constants as small as is still valid, and replace near-zero
+coefficients (often rounding noise) with 0. For a variable without a bound, leave the
+bound out instead of writing 1e20.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
