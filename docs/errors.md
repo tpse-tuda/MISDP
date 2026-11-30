@@ -41,14 +41,14 @@ The base class of all errors. Besides the message, every error has three attribu
 InvalidVTypeError | y | Use 'continuous', 'integer' or 'binary'.
 ```
 
-**What to do:** catch `ms.MisdpError` where your program can recover from any `misdp`
+**What to do:** catch `ms.MisdpError` where your program can recover from any framework
 error, for example to report it and go on with the next model. Catch a subclass when only
 that problem is expected.
 
 Operator mistakes raise a `MisdpError` too: products of variables, divisions by variables
 and powers with variables give a `NonlinearExpressionError` (`y * y`, `X @ X`, `2 / x`,
 `y ** 2`), shapes that do not fit give a `DimensionError` (`X + y`, `y >= np.ones(3)`,
-`x >> 0`), and operators `misdp` does not support give an `UnsupportedConstruct` (`2 * y`
+`x >> 0`), and operators the framework does not support give an `UnsupportedConstruct` (`2 * y`
 on a vector variable, `x < 1`, `x // 2`, `abs(x)`, `x + 1j`, and `&`, `|`, `~` or
 arithmetic on constraints, such as `(x <= 1) | (x >= 3)`). Python's own `TypeError`
 remains for operands of other types, such as `x + "a"`, `x + None`, `x + True` and
@@ -119,7 +119,7 @@ the symmetric part, use `(A + A.T) / 2`. With `ms.matrix`, write the same expres
 An operation would make the model nonlinear: a product of two expressions that both
 contain variables (`x * y`), a division by an expression with variables (`2 / x`), or a
 power with a variable on either side (`x ** 2`, `2 ** x`). It is raised when the
-expression is built. The only power `misdp` accepts is `** 1`: of a variable or scalar
+expression is built. The only power the framework accepts is `** 1`: of a variable or scalar
 expression it gives a scalar expression, of a matrix variable or matrix expression
 (`X ** 1`) a matrix expression. A vector variable supports no operators except `@`, so
 `v ** 1` raises the [`UnsupportedConstruct`](#unsupportedconstruct) that names that.
@@ -188,7 +188,7 @@ Traceback (most recent call last):
 misdp.errors.DuplicateNameError: Variable 'x': the name is already used by a variable. Choose a different name.
 ```
 
-**What to do:** give every variable its own name, or leave the name out and let `misdp`
+**What to do:** give every variable its own name, or leave the name out and let the framework
 choose one. To change a variable you already have, keep it and call `m.set_vtype(x,
 "integer")` or `m.set_bounds(...)` instead of adding it again.
 
@@ -322,7 +322,7 @@ variables runs at all, for example that a loop does not run over empty data.
 ### `UnsupportedConstruct`
 
 Valid Python that has no meaning in an MISDP, most often a `!=` constraint. Other
-triggers: an operator `misdp` does not support (see [`MisdpError`](#misdperror)), such as
+triggers: an operator the framework does not support (see [`MisdpError`](#misdperror)), such as
 `x < 1` or `(x - x + 2) ** 2`, `add_constraint()` given something that is not a
 constraint, a constraint as objective, a `sense` other than `"min"` or `"max"`, or an
 argument of the wrong type.
@@ -377,7 +377,7 @@ output of `ProblemIR.to_dict()`.
 ## Warnings
 
 A warning does not stop your program: Python prints it and the code goes on. To see a
-warning as an error with a traceback, as in the examples below, turn `misdp` warnings into
+warning as an error with a traceback, as in the examples below, turn the framework's warnings into
 errors. The examples on this page run this way, and it is a good setting for your own
 tests too:
 
@@ -389,7 +389,7 @@ tests too:
 
 The base class of all warnings, so one filter covers them all:
 `warnings.simplefilter("error", ms.MisdpWarning)` makes them errors, and
-`warnings.filterwarnings("ignore", category=ms.MisdpWarning)` hides them. `misdp` also
+`warnings.filterwarnings("ignore", category=ms.MisdpWarning)` hides them. The framework also
 issues plain `MisdpWarning` for problems that need no class of their own, for example a
 PSD constraint without variables. It is written unchanged, but SCIP-SDP 4.4.0 refuses to
 read a file with such a block:
@@ -453,7 +453,7 @@ problem on purpose, write `m.optimize(0)`; that says so and stops the warning.
 
 ### `BoundsRoundedWarning`
 
-An integer or binary variable got fractional bounds; `misdp` rounded them inward.
+An integer or binary variable got fractional bounds; the framework rounded them inward.
 
 ```pycon
 >>> m = ms.Model("demo")

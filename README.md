@@ -1,10 +1,11 @@
-# misdp Modelling Framework
+# MISDP Modeling Framework
 
-> **Early version (0.1.0).** `misdp` is under active development. The reader and the
+> **Early version (0.1.0).** The framework is under active development. The reader and the
 > command line follow in the next releases.
 
-`misdp` is a Python library for modeling mixed-integer semidefinite programs (MISDPs).
-Researchers write a model in Python almost as it appears in a paper; `misdp` validates it and
+The MISDP Modeling Framework (Python package `misdp`) is a library for modeling
+mixed-integer semidefinite programs (MISDPs). Researchers write a model in Python almost as
+it appears in a paper; the framework validates it and
 writes a [CBF version 2](http://cblib.zib.de/doc/format2.pdf) file that the
 [SCIP-SDP](https://github.com/scipopt/SCIP-SDP) solver reads directly.
 
@@ -59,7 +60,7 @@ m.write("beispiel_a.cbf")  # optimum 4, e.g. y = (1, 3)
 ```
 
 The scripts print nothing; they write the CBF files. Solve a file with SCIP-SDP:
-`scipsdp -c "read beispiel_a.cbf optimize quit"`. `misdp` does not install SCIP-SDP.
+`scipsdp -c "read beispiel_a.cbf optimize quit"`. The framework does not install SCIP-SDP.
 
 `m.compile()` returns the canonical form of the model (a `ProblemIR`) that the writer reads,
 and `m.to_cbf()` returns the file content as a string. `help(ms.Model)` shows the full API.

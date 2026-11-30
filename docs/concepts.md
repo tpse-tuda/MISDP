@@ -1,11 +1,11 @@
 # Concepts
 
-This page explains how `misdp` sees a problem and what happens between your Python code
+This page explains how the MISDP Modeling Framework sees a problem and what happens between your Python code
 and the CBF file.
 
 ## The problem class: dual form
 
-`misdp` writes every problem in *dual form*: scalar variables `x_1, ..., x_n` and
+The framework writes every problem in *dual form*: scalar variables `x_1, ..., x_n` and
 constraints that are affine in them.
 
 ```text
@@ -21,7 +21,7 @@ A *row* is one scalar linear constraint. A *PSD block* is one linear matrix ineq
 
 Why dual form only? CBF can mark only scalar variables as integer, so an integer matrix
 must be built from integer scalars anyway. SCIP-SDP also converts matrix variables
-(`PSDVAR`) to scalars internally. `misdp` therefore never writes `PSDVAR`.
+(`PSDVAR`) to scalars internally. The framework therefore never writes `PSDVAR`.
 
 ## Matrix variables are containers of scalars
 
@@ -68,7 +68,7 @@ Comparisons make constraints:
 
 `A - B >> 0` means `(A - B) >> 0`, because `>>` binds weaker than `+` and `-`.
 
-A chained comparison such as `0 <= x <= 1` does not work in Python the way it reads; `misdp`
+A chained comparison such as `0 <= x <= 1` does not work in Python the way it reads; the framework
 raises `ChainedComparisonError` instead of silently dropping one side:
 
 ```python
@@ -105,7 +105,7 @@ stubs.
 Every variable and constraint has a name. Names start with an ASCII letter or underscore
 and contain only ASCII letters, digits and underscores. Variable names are unique across
 scalar, vector and matrix variables, and constraint names are unique among the constraints.
-When you leave them out, `misdp` uses `x0`, `x1`, ... for
+When you leave them out, the framework uses `x0`, `x1`, ... for
 scalars, `v0`, `X0`, ... for vectors and matrices, and `c0`, `psd0`, ... for constraints.
 
 `m.add_constraint(...)` with a `name` (or `latex`) creates a *constraint group*, also for a single
@@ -152,7 +152,7 @@ assert text == m.to_cbf()  # the same file as the model writes
 
 ## Annotations
 
-CBF has no place for names or structure, so `misdp` stores them in comment lines at the top
+CBF has no place for names or structure, so the framework stores them in comment lines at the top
 of the file, before `VER`:
 
 ```text

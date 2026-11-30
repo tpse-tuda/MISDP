@@ -3,7 +3,7 @@
 This tutorial builds three models step by step: the stable set example of the project
 slides, Beispiel A, and Max-Cut. All three are also in the example collection
 `misdp.examples` (see [Example collection](#example-collection) at the end). Install
-`misdp` first ([Getting started](getting-started.md)).
+the MISDP Modeling Framework first ([Getting started](getting-started.md)).
 
 Each section is one Python script; run the code blocks of a section in order.
 
@@ -20,7 +20,7 @@ s.t.  X ⪰ 0
       X ∈ {0, 1}^(n×n) symmetric
 ```
 
-In `misdp` the model reads almost like the formula. The graph is the path 0–1–2:
+In the MISDP Modeling Framework the model reads almost like the formula. The graph is the path 0–1–2:
 
 ```python
 import misdp as ms
@@ -60,7 +60,7 @@ print(stable_set.summary())
 > The identity matrix `X = I` satisfies every constraint for every graph, so the optimum
 > of this model is the number of nodes (here 3), not the size of the largest stable set
 > (here 2). An exact formulation needs `rank(X) = 1`; rank-1 constraints are out of scope
-> for `misdp`. The example stays because it shows the modeling features in a few lines.
+> for the framework. The example stays because it shows the modeling features in a few lines.
 
 ## Beispiel A: matrices from variables and numbers
 
@@ -108,7 +108,7 @@ assert paper_form.to_cbf() == beispiel_a.to_cbf()
 print("Both forms give the same CBF file.")
 ```
 
-Both models give the same file: `misdp` stores every matrix expression as one coefficient
+Both models give the same file: the framework stores every matrix expression as one coefficient
 matrix per variable plus a constant matrix, which is exactly the LMI form that CBF uses.
 
 The optimum is 4. Without integrality it would be 3 (at `y1 = y2 = 1.5`): the matrix is

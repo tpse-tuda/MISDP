@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "misdp"
 dynamic = ["version"]
-description = "Model mixed-integer semidefinite programs in Python and export them as CBF files."
+description = "MISDP Modeling Framework: model mixed-integer semidefinite programs in Python and export them as CBF files."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"

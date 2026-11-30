@@ -5,9 +5,9 @@ This page takes you from an empty folder to your first CBF file in about five mi
 ## Install
 
 You need Python 3.12 or newer and [git](https://git-scm.com) (pip uses it to download
-`misdp`). `misdp` depends only on `numpy` and `scipy`; pip installs them for you.
+`misdp`). The package depends only on `numpy` and `scipy`; pip installs them for you.
 
-Create a virtual environment and install `misdp` from GitHub:
+Create a virtual environment and install the MISDP Modeling Framework (package `misdp`) from GitHub:
 
 ```bash
 python3 -m venv .venv
@@ -17,7 +17,7 @@ python -m pip install "misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.1.0
 
 On Windows, create the environment with `py -3.12 -m venv .venv` (or `-3.13`) and
 activate it with `.venv\Scripts\activate` instead. Plain `py` takes the newest installed
-Python, which may be newer than the versions misdp is tested with; `py -0p` lists the
+Python, which may be newer than the versions the framework is tested with; `py -0p` lists the
 installed ones. If PowerShell says that running scripts is disabled, run
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use the Command Prompt.
 Inside the activated environment, `python` is the environment's Python on every system.
@@ -124,7 +124,7 @@ The [Concepts](concepts.md) page explains the dual form behind this layout.
 
 ## Solve it
 
-`misdp` does not solve problems; [SCIP-SDP](https://github.com/scipopt/SCIP-SDP) does,
+The framework does not solve problems; [SCIP-SDP](https://github.com/scipopt/SCIP-SDP) does,
 and it is installed separately (see the build instructions in its repository). With
 SCIP-SDP installed, run:
 

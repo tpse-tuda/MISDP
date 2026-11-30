@@ -1,5 +1,5 @@
 # Documentation site. Build: mkdocs build --strict (from the repository root).
-site_name: misdp
+site_name: MISDP Modeling Framework
 site_description: Model mixed-integer semidefinite programs in Python and export them as CBF files.
 site_url: https://misdp.de/
 repo_url: https://github.com/tpse-tuda/MISDP
