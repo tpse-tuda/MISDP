@@ -109,10 +109,12 @@ def test_without_the_old_group_its_rights_are_dropped(
     target.write_text("old\n", encoding="utf-8")
     target.chmod(0o660)
     real_stat = os.stat
+    # resolved before the patch: Path.resolve calls os.stat on Python 3.12
+    resolved = os.fspath(target.resolve())
 
     def stat_with_other_group(path: Any, *args: Any, **kwargs: Any) -> Any:
         result = real_stat(path, *args, **kwargs)
-        if os.fspath(path) != os.fspath(target.resolve()):
+        if os.fspath(path) != resolved:
             return result
         fields = list(result)
         fields[stat.ST_GID] = result.st_gid + 1  # a group the user is not in
