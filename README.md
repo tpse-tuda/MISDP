@@ -1,4 +1,4 @@
-# misdp
+# misdp Modelling Framework
 
 > **Early version (0.1.0).** `misdp` is under active development. The reader and the
 > command line follow in the next releases.
