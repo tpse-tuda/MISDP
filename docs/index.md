@@ -26,7 +26,7 @@ m.write("beispiel_a.cbf")
 - [Concepts](concepts.md): dual form, matrix variables, and the path from your code to the
   file.
 - [Error reference](errors.md): every error and warning, with an example and a fix.
-- [API reference](api.md): every public class and function (on the built site; in
-  Python, `help(ms.Model)` shows the same text).
+- [API reference](api.md): the everyday syntax at a glance, then the full parameter
+  lists (in Python, `help(ms.Model)` shows the same text).
 
 `misdp` is licensed under the Apache License 2.0.

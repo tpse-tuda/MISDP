@@ -138,5 +138,5 @@ SCIP-SDP reports `optimal solution found` and `objective value: 4` (checked with
 
 - The [Tutorial](tutorial.md) builds three classic models step by step.
 - [Concepts](concepts.md) explains what happens between your code and the file.
-- The [API reference](api.md) lists every class and function on the built site; in
-  Python, `help(ms.Model)` shows the same text.
+- The [API reference](api.md) explains the everyday syntax, with the full parameter
+  lists below it; in Python, `help(ms.Model)` shows the same text.

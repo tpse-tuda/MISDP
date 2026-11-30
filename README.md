@@ -69,10 +69,12 @@ LaTeX formulation and known optimum.
 
 ## Documentation
 
-The pages in [`docs/`](docs/index.md) can be read here on GitHub: [getting started](docs/getting-started.md),
-a [tutorial](docs/tutorial.md), [concepts](docs/concepts.md) and an
-[error reference](docs/errors.md). The documentation site adds the API reference
-generated from the docstrings; build it from a clone with `mkdocs serve` or
+The documentation is at [misdp.de](https://misdp.de). The pages in [`docs/`](docs/index.md)
+can also be read here on GitHub: [getting started](docs/getting-started.md),
+a [tutorial](docs/tutorial.md), [concepts](docs/concepts.md), the
+[API reference](docs/api.md) with the everyday syntax and an
+[error reference](docs/errors.md). The site adds the full parameter lists generated
+from the docstrings; build it from a clone with `mkdocs serve` or
 `mkdocs build --strict` (after `python -m pip install -e ".[dev]"`).
 
 ## Development setup

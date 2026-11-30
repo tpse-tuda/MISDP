@@ -169,5 +169,4 @@ constraint groups in the file. `m.write(path, annotate=False)` leaves them out.
 All errors derive from `ms.MisdpError`; modeling mistakes raise a subclass of
 `ms.ModelingError`. Each message names the element by your name and usually suggests a fix.
 Warnings derive from `ms.MisdpWarning`, for example `NoObjectiveWarning` when a model has
-no objective. The [API reference](api.md) lists all classes (on the built
-site).
+no objective. The [error reference](errors.md) lists all of them.
