@@ -12,7 +12,7 @@ import pytest
 
 from misdp import ir as ir_module
 from misdp.errors import IRValidationError
-from misdp.io import cbf_writer
+from misdp.io import cbf_reader
 from misdp.ir import (
     Group,
     LinearRow,
@@ -1011,9 +1011,9 @@ def test_i9_largest_psd_block_is_valid() -> None:
     _with(psd=(PsdBlock("B", 1413, (), ()),)).validate()
 
 
-def test_i9_limit_matches_the_cbf_writer_limit() -> None:
-    # 1413 is derived from the writer cap; if _MAX_SCALARS changes, so must I9
-    limit = cbf_writer._MAX_SCALARS
+def test_i9_limit_matches_the_cbf_reader_limit() -> None:
+    # 1413 is derived from the reader cap; if _MAX_SCALARS changes, so must I9
+    limit = cbf_reader._MAX_SCALARS
     n = math.isqrt(2 * limit)
     while n * (n + 1) // 2 > limit:
         n -= 1

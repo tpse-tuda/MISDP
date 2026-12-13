@@ -12,7 +12,9 @@ import pytest
 
 from misdp import Model
 from misdp.errors import InvalidNameError, MisdpWarning
+from misdp.export.codegen import to_python
 from misdp.io.annotations import Annotations, FileRow, decode, encode
+from misdp.io.cbf_reader import _parse_cbf, read_cbf
 from misdp.io.cbf_writer import _file_rows, write_cbf_file, write_cbf_string
 from misdp.ir import (
     Group,
@@ -205,6 +207,8 @@ def test_2000_character_latex_round_trips_within_509_bytes() -> None:
     assert max(len(line) for line in lines) <= MAX_LINE_BYTES
     assert sum(line.startswith(b"# misdp+ ") for line in lines) >= 6
     assert decode(_comments(text)).groups[0].latex == LATEX
+    # the reader keeps it only on request (master 5.5, issue #97)
+    assert read_cbf(text, trust_latex=True).groups[0].latex == LATEX
 
 
 @pytest.mark.parametrize("ir", IRS, ids=IDS)
@@ -225,6 +229,21 @@ def test_golden_files_with_annotations(filename: str, ir: ProblemIR) -> None:
     golden = (CBF_DIR / filename).read_text(encoding="utf-8")
     assert write_cbf_string(ir, annotate=False) == golden
     assert write_cbf_string(ir) == "\n".join(encode(ir, _origins(ir))) + "\n" + golden
+
+
+@pytest.mark.parametrize("ir", IRS, ids=IDS)
+def test_reader_parses_annotated_file(ir: ProblemIR) -> None:
+    # the structural reader of step 15 (PR #38) keeps the comments for step 19
+    parsed = _parse_cbf(write_cbf_string(ir))
+    plain = _parse_cbf(write_cbf_string(ir, annotate=False))
+    assert decode([text for _, text in parsed.comments]) == _expected(ir)
+    assert plain.comments == []
+    # the annotation block only shifts the line numbers that _Cone keeps
+    assert [cone[:2] for cone in parsed.var + parsed.con] == [
+        cone[:2] for cone in plain.var + plain.con
+    ]
+    parsed.var, parsed.con, parsed.comments = plain.var, plain.con, []
+    assert parsed == plain
 
 
 # -- decoder tolerance (master 5.5) -----------------------------------------------
@@ -292,6 +311,28 @@ def test_unknown_format_version_ignores_the_block() -> None:
     with pytest.warns(MisdpWarning, match="format version 2 is not supported"):
         result = decode(["# misdp-cbf 2", '# misdp-var 0 "x"'])
     assert result == Annotations()
+
+
+@pytest.mark.parametrize(
+    ("head", "match"),
+    [
+        ("# misdp-cbf 1\n# misdp-var 0 oops\n", "ignoring the malformed entry"),
+        ("# misdp-cbf 2\n", "format version 2 is not supported"),
+    ],
+)
+def test_reader_annotation_warnings_point_at_the_caller(
+    tmp_path: Path, head: str, match: str
+) -> None:
+    # stacklevel=2 pointed at read_cbf inside misdp; stacklevel=3 would still miss
+    # Model.read, one frame deeper (#227)
+    text = head + "VER\n2\n\nOBJSENSE\nMIN\n\nVAR\n1 1\nF 1\n\nOBJACOORD\n1\n0 1.0\n"
+    with pytest.warns(MisdpWarning, match=match) as direct:
+        read_cbf(text)
+    path = tmp_path / "a.cbf"
+    path.write_text(text, encoding="utf-8")
+    with pytest.warns(MisdpWarning, match=match) as via_model:
+        Model.read(path)
+    assert [w.filename for w in [*direct, *via_model]] == [__file__, __file__]
 
 
 # -- names the model rejects (issue #148 item 1) --------------------------------------
@@ -390,6 +431,24 @@ def test_reader_and_model_agree_on_labels(label: int | str, accepted: bool) -> N
         assert bool(result.matrix_vars or result.vector_vars) is accepted
 
 
+@pytest.mark.parametrize(
+    "ir",
+    [_containers(name=name) for name, accepted in NAMES if not accepted]
+    + [_containers(label=label) for label, accepted in LABELS if not accepted],
+)
+def test_code_of_a_file_with_rejected_names_runs(ir: ProblemIR) -> None:
+    # "Open in editor" on the import page: before, this code raised InvalidNameError
+    with pytest.warns(MisdpWarning, match="no model allows"):
+        text = write_cbf_string(ir)
+    with pytest.warns(MisdpWarning, match="malformed entry 'misdp-matrix'"):
+        result = read_cbf(text)
+    assert result.matrix_vars == ()
+    assert result.vector_vars == ir.vector_vars  # the entry next to it is kept
+    assert result.variables == ir.variables  # as scalar variables, names unchanged
+    assert result.psd == ir.psd
+    exec(to_python(result), {})
+
+
 # -- the writer warns about them (issue #156) -----------------------------------------
 
 _REJECTED = [(name, 0) for name, accepted in NAMES if not accepted] + [
@@ -471,8 +530,8 @@ def test_writer_warning_counts_and_shows_the_first_three(
         write_cbf_string(ir)
     assert [str(w.message) for w in record] == [
         f"Model 'm': {shown} a name or string label that no model allows. The file "
-        "is written, but their misdp-vector and misdp-matrix annotations cannot be "
-        "read back, so they count as scalar variables."
+        "is written, but read_cbf skips their misdp-vector and misdp-matrix "
+        "annotations and reads their variables as scalar variables."
     ]
 
 

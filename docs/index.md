@@ -17,8 +17,10 @@ m.optimize(y1 + y2)
 m.write("beispiel_a.cbf")
 ```
 
-> **Version 0.1.0, the first core version.** The framework is under active development; the
-> CBF reader, the command line and more examples follow in the next releases.
+The framework also reads CBF files back and turns them into Python code or LaTeX.
+
+> **Version 0.2.0.** The framework is under active development; a web interface follows
+> in a later release.
 
 ## Where to start
 
@@ -26,6 +28,7 @@ m.write("beispiel_a.cbf")
 - [Tutorial](tutorial.md): stable set, Beispiel A and Max-Cut step by step.
 - [Concepts](concepts.md): dual form, matrix variables, and the path from your code to the
   file.
+- [Command line](cli.md): the `misdp` command for checking and converting files.
 - [Error reference](errors.md): every error and warning, with an example and a fix.
 - [API reference](api.md): the everyday syntax at a glance, then the full parameter
   lists (in Python, `help(ms.Model)` shows the same text).

@@ -30,6 +30,9 @@ dev = [
     "mkdocstrings[python]>=1.0",
 ]
 
+[project.scripts]
+misdp = "misdp.cli:main"
+
 [tool.hatch.version]
 path = "src/misdp/_version.py"
 
@@ -37,8 +40,8 @@ path = "src/misdp/_version.py"
 packages = ["src/misdp"]
 
 [tool.hatch.build.targets.sdist]
-# tests/ ships so packagers can run it; it also reads tools/ and conftest.py (#203)
-include = ["/src", "/tests", "/tools", "/conftest.py"]
+# tests/ ships so packagers can run it; it also reads tools/, docs/*.md and conftest.py (#203)
+include = ["/src", "/tests", "/tools", "/docs/*.md", "/conftest.py"]
 
 # ruff: line-length 88 and target-version (from requires-python) are the defaults.
 [tool.ruff.lint]

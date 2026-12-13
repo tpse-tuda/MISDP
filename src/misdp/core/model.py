@@ -951,8 +951,8 @@ class Model:
             A linear constraint without variables is false (from ``compile``).
         UnsupportedConstruct
             The file would hold more variables, constraint rows (bound rows
-            included) or lower-triangle PSD block entries than misdp supports
-            (10**6 each).
+            included) or lower-triangle PSD block entries than ``read_cbf`` reads
+            (10**6 each), so misdp could not read it back.
 
         Examples
         --------
@@ -992,8 +992,8 @@ class Model:
             A linear constraint without variables is false (from ``compile``).
         UnsupportedConstruct
             The file would hold more variables, constraint rows (bound rows
-            included) or lower-triangle PSD block entries than misdp supports
-            (10**6 each).
+            included) or lower-triangle PSD block entries than ``read_cbf`` reads
+            (10**6 each), so misdp could not read it back.
         OSError
             The file cannot be written. The subclass (e.g. ``FileNotFoundError``) and
             ``errno`` are kept; the message names the path.
@@ -1001,6 +1001,83 @@ class Model:
         from misdp.io.cbf_writer import write_cbf_file
 
         return write_cbf_file(self.compile(), path, annotate=annotate)
+
+    def to_latex(self, *, standalone: bool = False, max_rows_per_group: int = 3) -> str:
+        """Return the model as LaTeX.
+
+        Parameters
+        ----------
+        standalone : bool, default False
+            Return a complete document instead of a formula block.
+        max_rows_per_group : int, default 3
+            Groups without LaTeX source show at most this many rows.
+
+        Returns
+        -------
+        str
+            LaTeX source.
+        """
+        from misdp.export.latex import to_latex
+
+        return to_latex(
+            self.compile(),
+            standalone=standalone,
+            max_rows_per_group=max_rows_per_group,
+        )
+
+    def to_python(self) -> str:
+        """Return Python code that rebuilds this model with the misdp API.
+
+        Returns
+        -------
+        str
+            Python source code.
+        """
+        from misdp.export.codegen import to_python
+
+        return to_python(self.compile())
+
+    @classmethod
+    def from_ir(cls, ir: ProblemIR) -> Model:
+        """Build a model from an intermediate representation.
+
+        Parameters
+        ----------
+        ir : ProblemIR
+            The problem, e.g. from [`misdp.read_cbf`][misdp.read_cbf].
+
+        Returns
+        -------
+        Model
+            A new model whose ``compile()`` is equivalent to ``ir``.
+        """
+        from misdp.export.rebuild import ir_to_model
+
+        return ir_to_model(ir)
+
+    @classmethod
+    def read(cls, path: str | os.PathLike[str], *, trust_latex: bool = False) -> Model:
+        """Read a CBF file into a new model.
+
+        Parameters
+        ----------
+        path : str or path-like
+            The CBF file.
+        trust_latex : bool, default False
+            Keep the LaTeX of constraint groups from the file; see
+            [`read_cbf`][misdp.read_cbf]. Pass ``True`` only for files you
+            trust.
+
+        Returns
+        -------
+        Model
+            The model; names and groups are restored from annotations if present.
+        """
+        from misdp.io.cbf_reader import read_cbf
+
+        # Path(): read_cbf treats a plain str as CBF text unless the file exists
+        # or ends with ".cbf"; Model.read always means a file
+        return cls.from_ir(read_cbf(pathlib.Path(path), trust_latex=trust_latex))
 
 
 def _objective_text(sense: Literal["MIN", "MAX"], expr: LinExpr) -> str:

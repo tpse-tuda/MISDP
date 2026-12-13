@@ -9,6 +9,7 @@ nav:
   - Getting started: getting-started.md
   - Tutorial: tutorial.md
   - Concepts: concepts.md
+  - Command line: cli.md
   - Error reference: errors.md
   - API reference: api.md
 

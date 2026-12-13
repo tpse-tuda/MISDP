@@ -24,6 +24,7 @@ from misdp.errors import (
     NumericsWarning,
     UnsupportedConstruct,
 )
+from misdp.io import cbf_reader
 from misdp.io.annotations import FileRow, _rejected_containers, encode
 from misdp.io.textfile import write_text_atomic
 from misdp.ir import Cone, ProblemIR
@@ -37,9 +38,6 @@ _CONES: tuple[Cone, ...] = ("L=", "L+", "L-")
 # magnitude (reader_cbf.c, e.g. line 1697 for BCOORD). It reads such an OBJBCOORD,
 # but then reports a meaningless objective value and status (issue #88).
 _SCIP_INFINITY = 1e20
-
-# Largest count of variables, constraint rows or PSD block entries in one file (#337).
-_MAX_SCALARS = 10**6
 _PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -237,7 +235,8 @@ def write_cbf_string(ir: ProblemIR, *, annotate: bool = True) -> str:
         ``ir`` has no variables.
     UnsupportedConstruct
         The file would hold more variables, constraint rows (bound rows included) or
-        lower-triangle PSD block entries than misdp supports (10**6 each).
+        lower-triangle PSD block entries than ``read_cbf`` reads (10**6 each), so
+        misdp could not read it back.
 
     Warns
     -----
@@ -249,8 +248,9 @@ def write_cbf_string(ir: ProblemIR, *, annotate: bool = True) -> str:
     MisdpWarning
         With ``annotate=True`` only: a vector or matrix variable has a name or a
         string label that the model API rejects. Only a
-        hand-built ``ProblemIR`` has one. A reader of the annotations would read its
-        variables as scalar variables. One warning per file.
+        hand-built ``ProblemIR`` has one. ``read_cbf`` skips its annotation entry and
+        reads its variables as scalar variables, so the IR does not round-trip. One
+        warning per file.
 
     Examples
     --------
@@ -309,9 +309,10 @@ def write_cbf_string(ir: ProblemIR, *, annotate: bool = True) -> str:
 
 
 def _check_reader_limit(ir: ProblemIR, rows: int) -> None:
-    """Refuse a file with more than ``_MAX_SCALARS`` variables, rows or entries (#337).
+    """Refuse a file that ``read_cbf`` would refuse: the counts it caps (#337).
 
-    I9 bounds each PSD block; this caps the sum over the blocks.
+    I9 bounds each PSD block, but the reader caps the sum over the blocks; a file
+    with PSDVAR and PSDCON is read with each capped alone and written as PSDCON.
     """
     entries = sum(block.size * (block.size + 1) // 2 for block in ir.psd)
     counts = [
@@ -319,14 +320,15 @@ def _check_reader_limit(ir: ProblemIR, rows: int) -> None:
         (rows, "constraint rows (CON)"),
         (entries, "PSD block entries (PSDCON)"),
     ]
-    limit = _MAX_SCALARS
+    limit = cbf_reader._MAX_SCALARS  # read now: the two can never drift apart
     for count, what in counts:
         if count > limit:
             raise UnsupportedConstruct(
                 f"Model '{ir.name}': the file would hold {count} {what}, more than "
-                f"misdp supports ({limit}).",
+                f"read_cbf reads ({limit}).",
                 element=ir.name,
-                hint="Make the model smaller.",
+                hint="misdp writes no file that it cannot read back; make the "
+                "model smaller.",
             )
 
 
@@ -343,8 +345,8 @@ def _rejected_containers_message(ir: ProblemIR) -> str | None:
     )
     return (
         f"Model '{ir.name}': {count} a name or string label that no model allows. "
-        "The file is written, but their misdp-vector and misdp-matrix annotations "
-        "cannot be read back, so they count as scalar variables."
+        "The file is written, but read_cbf skips their misdp-vector and misdp-matrix "
+        "annotations and reads their variables as scalar variables."
     )
 
 

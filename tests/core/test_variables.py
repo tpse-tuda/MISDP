@@ -182,8 +182,7 @@ def test_str_subclass_labels_become_plain_str() -> None:
     m.optimize(y["ok"])
     with warnings.catch_warnings():
         warnings.simplefilter("error")  # the writer warns about labels no model allows
-        m.to_cbf()
-    ir = m.compile()
+        ir = ms.read_cbf(m.to_cbf())
     assert ir.matrix_vars[0].labels == ("ok", "zz")
     assert ir.vector_vars[0].labels == ("ok", "np")
 

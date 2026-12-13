@@ -25,7 +25,8 @@ if TYPE_CHECKING:
 # At most this many constraints (or groups), variables (or vector and matrix
 # variables) and PSD block sizes are listed; the rest is counted.
 _MAX_LISTED = 10
-# At most this many members are listed per constraint group.
+# At most this many members are listed per constraint group (like the default
+# ``max_rows_per_group`` of ``Model.to_latex``).
 _MAX_GROUP_MEMBERS = 3
 # The one-line headline (and so ``repr(model)``) shows this many PSD sizes.
 _MAX_HEADLINE_SIZES = 3

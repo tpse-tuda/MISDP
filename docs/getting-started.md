@@ -12,7 +12,7 @@ Create a virtual environment and install the MISDP Modeling Framework (package `
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.1.0"
+python -m pip install "misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.2.0"
 ```
 
 On Windows, create the environment with `py -3.12 -m venv .venv` (or `-3.13`) and
@@ -21,11 +21,12 @@ Python, which may be newer than the versions the framework is tested with; `py -
 installed ones. If PowerShell says that running scripts is disabled, run
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use the Command Prompt.
 Inside the activated environment, `python` is the environment's Python on every system.
-If Windows blocks the `pip` launcher in `.venv\Scripts` (Smart App Control can),
-`python -m pip` does the same.
+If Windows blocks the `pip` or `misdp` launchers in `.venv\Scripts` (Smart App Control
+can), `python -m pip` and `python -m misdp` do the same.
 
-The `@v0.1.0` at the end installs this release. Without it, pip installs the current
-state of the `main` branch.
+The `@v0.2.0` at the end installs this release. Without it, pip installs the current
+state of the `main` branch. If an older version is installed, pip keeps it; add
+`--force-reinstall --no-deps` to the command to switch to this release.
 
 Check that it worked:
 
@@ -134,9 +135,31 @@ scipsdp -c "read beispiel_a.cbf optimize display solution quit"
 
 SCIP-SDP reports `optimal solution found` and `objective value: 4` (checked with SCIP-SDP 4.4.0).
 
+## Read a file back
+
+The framework also reads CBF files. Thanks to the comment lines, the model comes back with your
+names, and you can turn it into Python code or LaTeX. Run this in the same folder, for
+example as `read_back.py`:
+
+```python
+import misdp as ms
+
+m2 = ms.Model.read("beispiel_a.cbf")
+print(m2.to_python())
+print(m2.to_latex())
+```
+
+One thing does not come back by default: the LaTeX text of a constraint group
+(`m.add_constraint(..., latex=...)`, see the [Tutorial](tutorial.md)). Someone else's file could
+put any TeX there, so the framework drops it with a warning and writes each constraint out
+instead. For a file you wrote yourself, such as the `stable_set.cbf` of the tutorial,
+keep it with `ms.Model.read("stable_set.cbf", trust_latex=True)`.
+
 ## Next steps
 
 - The [Tutorial](tutorial.md) builds three classic models step by step.
 - [Concepts](concepts.md) explains what happens between your code and the file.
+- The [Command line](cli.md) page covers the `misdp` command, which checks CBF files,
+  turns them into Python code or LaTeX, and turns model scripts into CBF files.
 - The [API reference](api.md) explains the everyday syntax, with the full parameter
   lists below it; in Python, `help(ms.Model)` shows the same text.

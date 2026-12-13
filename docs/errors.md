@@ -1,6 +1,6 @@
 # Error reference
 
-This page lists the exceptions and warnings that this release raises, with a short example that
+This page lists every exception and warning of the MISDP Modeling Framework, with a short example that
 triggers it and what to do about it. All of them are available as `ms.<Name>` and in
 `misdp.errors`.
 
@@ -19,7 +19,8 @@ The examples are Python sessions. They start with:
 ```
 
 Most errors are raised as soon as you write the faulty line. Some are raised only when the
-model is compiled, which `compile()`, `to_cbf()` and `write()` all do first. The entries say which.
+model is compiled, which `compile()`, `to_cbf()`, `write()`, `to_latex()` and
+`to_python()` all do first. The entries say which.
 
 ## Catching errors
 
@@ -71,7 +72,25 @@ These come from building a model with the Python API.
 ### `ModelingError`
 
 The base class of all errors in this section, so `except ms.ModelingError` catches each
-of them.
+of them. The framework raises plain `ModelingError` only when it looks for the model
+in a script, as [`misdp convert`](cli.md#misdp-convert) and `misdp to-latex FILE.py` do,
+and finds no top-level `Model`, or several and none named `model`:
+
+```python
+from pathlib import Path
+
+Path("two_models.py").write_text(
+    'import misdp as ms\n\nm1 = ms.Model("a")\nm2 = ms.Model("b")\n'
+)
+```
+
+```console
+$ misdp convert two_models.py
+misdp: error: The code defines 2 models ('m1', 'm2') and none is named 'model'. Assign the model to a variable named 'model', e.g. model = ms.Model(...).
+```
+
+**What to do:** assign the model you want to export to a top-level variable named
+`model`. A model kept only inside a list, a dict or a function is not found.
 
 ### `DimensionError`
 
@@ -339,19 +358,73 @@ misdp.errors.UnsupportedConstruct: Expression 'x': '!=' constraints are not supp
 **What to do:** follow the hint in the message. Use `==`, `<=` or `>=` constraints, give
 `add_constraint()` only constraints, and pass `optimize` a scalar linear expression.
 
-A different cause: the file would be too large. `ms.write_cbf`,
+A different cause: the file would be larger than `ms.read_cbf` reads. `ms.write_cbf`,
 `to_cbf()` and `write()` refuse a file with more than `10**6` variables, more than
 `10**6` constraint rows (bound rows included), or more than `10**6` lower-triangle
-entries of all PSD blocks together.
+entries of all PSD blocks together, so the framework never writes a file it cannot read back.
 As far as PSD entries go, a single block of size at most 1413 fits (a larger one is
 already an [`IRValidationError`](#irvalidationerror), I9), but two blocks of size 1000 do
 not:
 
 ```text
-misdp.errors.UnsupportedConstruct: Model 'big': the file would hold 1001000 PSD block entries (PSDCON), more than misdp supports (1000000). Make the model smaller.
+misdp.errors.UnsupportedConstruct: Model 'big': the file would hold 1001000 PSD block entries (PSDCON), more than read_cbf reads (1000000). misdp writes no file that it cannot read back; make the model smaller.
 ```
 
 **What to do:** make the model smaller.
+
+## Reading CBF files
+
+These come from `ms.read_cbf` and from commands that read files, such as
+[`misdp check`](cli.md#misdp-check).
+
+### `CbfError`
+
+The base class of both errors below. Both have the attributes `line_number` (1-based) and
+`line` (the text of that line). `str(err)` starts with `line <n>: `; the attribute
+`message` holds the text without that prefix.
+
+**What to do:** catch `ms.CbfError` to handle any file that the framework cannot read, whether
+it is broken or uses a feature it does not support.
+
+### `CbfParseError`
+
+The file is not valid CBF: for example a count that does not match what follows, a
+misspelled or lower-case keyword, a missing `VER`, keywords in the wrong order, or a
+number that is not a number.
+
+```pycon
+>>> _ = open("bad.cbf", "w").write("VER\n3\nOBJSENSE\nMIN\nVAR\n2 1\nF 1\n")
+>>> ms.read_cbf("bad.cbf")
+Traceback (most recent call last):
+...
+misdp.errors.CbfParseError: line 6: Keyword 'VAR': the header announces 2 variables, but the cones hold 1.
+```
+
+**What to do:** open the file at the line in the message and correct it there, using the
+hint and the [CBF specification](http://cblib.zib.de/doc/format2.pdf). If a program wrote
+the file, fix that program rather than the file. Note: `read_cbf` treats a string as a
+file name only if the file exists or the name ends in `.cbf`; any other string is parsed
+as CBF text. So a mistyped path without the `.cbf` ending gives a `CbfParseError`, while a
+missing file whose name ends in `.cbf` raises Python's `FileNotFoundError`, which is not a
+`CbfError`.
+
+### `CbfUnsupportedError`
+
+The file is valid CBF but uses a feature that the framework cannot represent: most often a cone
+other than `F`, `L+`, `L-` and `L=` (such as the second-order cone `Q`), but also power
+cones, SCIP-SDP's rank-1 keywords and `VER` above 3.
+
+```pycon
+>>> _ = open("soc.cbf", "w").write("VER\n3\nOBJSENSE\nMIN\nVAR\n3 1\nQ 3\n")
+>>> ms.read_cbf("soc.cbf")
+Traceback (most recent call last):
+...
+misdp.errors.CbfUnsupportedError: line 7: Keyword 'VAR': cone 'Q' is not supported; misdp reads only the cones F, L+, L- and L=.
+```
+
+**What to do:** the file itself is fine. Write the problem with linear and PSD constraints
+only (a second-order cone, for example, becomes a PSD block through its Schur complement),
+or use a tool that supports the feature.
 
 ## The problem data (IR)
 
@@ -373,6 +446,7 @@ misdp.errors.IRValidationError: ProblemIR is invalid (1 problem):
 them as a list. You only meet this error when you build or edit a `ProblemIR` yourself. It
 is easier to build the problem with `ms.Model` and call `compile()`, or to start from the
 output of `ProblemIR.to_dict()`.
+
 
 ## Warnings
 
@@ -412,7 +486,27 @@ block without variables, and then refuses the file. Such coefficients also get a
 
 **What to do:** read the message; it says what was ignored or dropped. Here: remove the
 constant constraint (check the matrix yourself, e.g. with `numpy.linalg.eigvalsh`). For
-a block of tiny coefficients, rescale the constraint or remove it.
+a block of tiny coefficients, rescale the constraint or remove it. Other
+plain warnings come from `read_cbf` (a file with `CHANGE`, of which only the first problem
+is read; constraint rows in the free cone `F`, which are dropped; annotations that do not
+fit the file) and from `to_latex`. A constraint group prints its rows instead, with a
+warning, if its LaTeX uses a command that can read or write files or run programs
+(including `\label`, `\ref` and the other commands that use the `.aux` file), a `\begin`,
+`\end` or brace without a partner, a `\par` or blank line, or a lone surrogate such as
+`"\ud800"` (a `str` can hold it, UTF-8 cannot; the warning names it).
+
+`read_cbf`, `Model.read`, `misdp to-latex` and `misdp to-python` also warn once per file
+when they drop the LaTeX of constraint groups, for example:
+
+```text
+CBF file: the LaTeX of 4 constraint group(s) ('g0', 'g1', 'g2', ...) is dropped; names, rows and blocks are kept. ...
+```
+
+Group LaTeX from a file is untrusted input: `to_latex` prints it verbatim, and TeX can read
+any file you can read when you compile it. **What to do:** nothing for a file from someone
+else; its groups print their rows instead. For a file you trust, such as one you wrote
+yourself, pass `trust_latex=True` (`--trust-latex` on the command line) to keep the LaTeX.
+A model you build in Python keeps its group LaTeX.
 
 ### `ObjectiveReplacedWarning`
 

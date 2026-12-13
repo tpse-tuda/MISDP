@@ -1,13 +1,14 @@
 # MISDP Modeling Framework
 
-> **Early version (0.1.0).** The framework is under active development. The reader and the
-> command line follow in the next releases.
+> **Version 0.2.0.** The framework is under active development; a web interface follows in
+> a later release.
 
 The MISDP Modeling Framework (Python package `misdp`) is a library for modeling
 mixed-integer semidefinite programs (MISDPs). Researchers write a model in Python almost as
 it appears in a paper; the framework validates it and
 writes a [CBF version 2](http://cblib.zib.de/doc/format2.pdf) file that the
-[SCIP-SDP](https://github.com/scipopt/SCIP-SDP) solver reads directly.
+[SCIP-SDP](https://github.com/scipopt/SCIP-SDP) solver reads directly. It also reads CBF
+files back and turns them into Python code or LaTeX.
 
 ## Install
 
@@ -65,14 +66,40 @@ The scripts print nothing; they write the CBF files. Solve a file with SCIP-SDP:
 `m.compile()` returns the canonical form of the model (a `ProblemIR`) that the writer reads,
 and `m.to_cbf()` returns the file content as a string. `help(ms.Model)` shows the full API.
 
-More examples are in `misdp.examples`: Beispiel A, stable set and Max-Cut, each with its
-LaTeX formulation and known optimum.
+More examples are in `misdp.examples`: Beispiel A, stable set, Max-Cut, a dual LMI,
+truss topology design, cardinality-constrained least squares and min-k partitioning, each
+with its LaTeX formulation and known optimum.
+
+## Read a file back
+
+```python
+import misdp as ms
+
+m2 = ms.Model.read("beispiel_a.cbf")  # names come back from the comment lines
+print(m2.to_python())  # Python code that builds the model
+print(m2.to_latex())  # the LaTeX formulation
+```
+
+## Command line
+
+Installing the framework also installs the `misdp` command:
+
+```bash
+misdp check beispiel_a.cbf        # read a CBF file and print a summary
+misdp to-python beispiel_a.cbf    # Python code that builds the model
+misdp to-latex beispiel_a.cbf     # LaTeX formulation
+misdp convert model.py            # run a model script and write model.cbf
+```
+
+`misdp convert` and `misdp to-latex model.py` run the script like `python model.py`, without
+a sandbox; only run files you trust.
 
 ## Documentation
 
 The documentation is at [misdp.de](https://misdp.de). The pages in [`docs/`](docs/index.md)
 can also be read here on GitHub: [getting started](docs/getting-started.md),
 a [tutorial](docs/tutorial.md), [concepts](docs/concepts.md), the
+[command line](docs/cli.md), the
 [API reference](docs/api.md) with the everyday syntax and an
 [error reference](docs/errors.md). The site adds the full parameter lists generated
 from the docstrings; build it from a clone with `mkdocs serve` or

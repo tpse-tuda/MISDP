@@ -1,4 +1,4 @@
-"""CBF version 2 writer and annotation comments."""
+"""CBF version 2 writer, reader and annotation comments."""
 
 from misdp.io.textfile import write_text_atomic
 

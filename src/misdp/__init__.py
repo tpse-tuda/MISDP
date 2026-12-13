@@ -29,6 +29,9 @@ from misdp.core import (
 )
 from misdp.errors import (
     BoundsRoundedWarning,
+    CbfError,
+    CbfParseError,
+    CbfUnsupportedError,
     ChainedComparisonError,
     DimensionError,
     DuplicateNameError,
@@ -52,6 +55,7 @@ from misdp.errors import (
     TrivialConstraintWarning,
     UnsupportedConstruct,
 )
+from misdp.io.cbf_reader import read_cbf
 from misdp.io.cbf_writer import write_cbf
 from misdp.ir import ProblemIR
 
@@ -71,8 +75,9 @@ __all__ = [
     "matrix",
     "quicksum",
     "trace",
-    # CBF output, IR
+    # CBF input and output, IR
     "ProblemIR",
+    "read_cbf",
     "write_cbf",
     # errors and warnings (misdp.errors)
     "MisdpError",
@@ -92,6 +97,9 @@ __all__ = [
     "EmptyModelError",
     "UnsupportedConstruct",
     "IRValidationError",
+    "CbfError",
+    "CbfParseError",
+    "CbfUnsupportedError",
     "MisdpWarning",
     "ObjectiveReplacedWarning",
     "NoObjectiveWarning",

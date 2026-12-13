@@ -10,6 +10,7 @@ the code is wrong until the team decides otherwise.
 | `cbf/beispiel_a.cbf` | Golden CBF file for Beispiel A, written with `annotate=False` |
 | `cbf/stable_set_p3.cbf` | Golden CBF file for the slide example (stable set on a path), `annotate=False` |
 | `ir_fixtures.py` | The matching IR objects `BEISPIEL_A` and `STABLE_SET_P3` |
+| `scipsdp/readerrors/*.cbf` | SCIP-SDP's 20 reader-error CBF files, unchanged (Apache 2.0; source and notice in `scipsdp/README.md`) |
 
 ## The two problems
 

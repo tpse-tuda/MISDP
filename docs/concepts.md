@@ -110,7 +110,8 @@ scalars, `v0`, `X0`, ... for vectors and matrices, and `c0`, `psd0`, ... for con
 
 `m.add_constraint(...)` with a `name` (or `latex`) creates a *constraint group*, also for a single
 constraint. With several constraints the members are called `name[0]`, `name[1]`, ..., and the group keeps the `latex`
-string that describes all of them. Use `m.add_constraint(constraint, name="cap", group=False)` to name one constraint
+string that describes all of them. The LaTeX export prints the group's formula instead of
+every single row. Use `m.add_constraint(constraint, name="cap", group=False)` to name one constraint
 without creating a group.
 
 ## Bounds and binary variables
@@ -125,7 +126,10 @@ Your model never goes straight to the file. It passes through an *intermediate
 representation* (IR), the class `misdp.ProblemIR`:
 
 ```text
- your code ─► Model ─► compile() ─► ProblemIR ─► CBF writer ─► .cbf file ─► SCIP-SDP
+ your code ─► Model ─► compile() ─► ProblemIR ─┬─► CBF writer ─► .cbf file ─► SCIP-SDP
+                                       ▲        ├─► LaTeX export   (to_latex)
+ .cbf file ─► CBF reader (read_cbf) ───┘        ├─► Python code    (to_python)
+                                                └─► Model rebuild  (Model.from_ir)
 ```
 
 1. **User API** (`misdp.core`): `Model`, variables, expressions and constraints. This layer
@@ -135,7 +139,8 @@ representation* (IR), the class `misdp.ProblemIR`:
    and orders the rows by cone (`L=`, `L+`, `L-`). Bounds stay on the variables; the writer
    turns them into rows.
 3. **IR** (`misdp.ir`): frozen dataclasses that hold the mathematical problem plus metadata
-   (names, vector and matrix structure, groups). The writer reads only the IR.
+   (names, vector and matrix structure, groups). Every other part of the framework reads or
+   produces only the IR.
 4. **Writer** (`misdp.io`): `write_cbf` turns the IR into CBF version 2 text. The same model
    built in the same order always gives a byte-identical file.
 
@@ -147,8 +152,11 @@ m.add_constraint(X >> 0)
 
 ir = m.compile()  # ProblemIR
 text = ms.write_cbf(ir)  # CBF text (or ms.write_cbf(ir, "file.cbf"))
-assert text == m.to_cbf()  # the same file as the model writes
+assert ms.read_cbf(text) == ir  # the reader gives the same IR back
 ```
+
+The reader works the other way round, so a CBF file can come back as a `Model`
+(`ms.Model.read`), Python code or LaTeX.
 
 ## Annotations
 
@@ -161,8 +169,8 @@ of the file, before `VER`:
 # misdp-var 0 "y1"
 ```
 
-Solvers skip comment lines. They keep your names, vector and matrix variables and
-constraint groups in the file. `m.write(path, annotate=False)` leaves them out.
+Solvers skip comment lines. The reader uses them to restore names, vector and matrix
+variables and constraint groups. `m.write(path, annotate=False)` leaves them out.
 
 ## Errors and warnings
 

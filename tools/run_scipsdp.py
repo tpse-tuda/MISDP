@@ -27,7 +27,8 @@ objective sense of the file (``OBJSENSE MIN`` or ``MAX``), and it is the value o
 solution SCIP found and checked, while the dual bound is only a relaxation value.
 With status "optimal solution found" both agree within SCIP's gap tolerance.
 
-The parser and ``find_binary`` live in ``misdp.service.solve`` (issue #350).
+The parser and ``find_binary`` live in ``misdp.service.solve``, which the web app's
+Solve button uses too (issue #350).
 
 Command line: ``python tools/run_scipsdp.py FILE.cbf [...]`` prints status, objective
 and solving time per file.
@@ -42,7 +43,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-# "X as X": explicit re-export for mypy
+# "X as X": tools/eval_ai.py imports these from here (explicit re-export for mypy)
 from misdp.service.solve import NOT_FEASIBLE as NOT_FEASIBLE
 from misdp.service.solve import OPTIMAL as OPTIMAL
 from misdp.service.solve import find_binary as find_binary

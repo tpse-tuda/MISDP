@@ -46,8 +46,9 @@ What happens here:
 - `X >> 0` is the constraint "X is positive semidefinite".
 - `stable_set.add_constraint(...)` with a generator adds one constraint per edge. Because you gave a
   `name`, they form a *constraint group* called `edge`, with members `edge[0]` and
-  `edge[1]`. The optional `latex` string describes the whole group; the CBF file stores it
-  in its annotation comments.
+  `edge[1]`. The optional `latex` string describes the whole group; the LaTeX export uses
+  it. A CBF file stores it too, but reading the file back drops it unless you ask for
+  it (see [Read a file back](getting-started.md#read-a-file-back)).
 - `ms.trace(X)` is the sum of the diagonal entries.
 
 `print(stable_set.summary())` shows what the model contains:
@@ -173,7 +174,7 @@ Two things to note:
 
 ## Example collection
 
-`misdp.examples.REGISTRY` holds these three examples. Each entry is a module with a
+`misdp.examples.REGISTRY` holds these and more examples. Each entry is a module with a
 `build(...)` function, the expected optimum of its default instance (`EXPECTED_OPTIMUM`),
 a title and a reference (`TITLE`, `REFERENCE`) and the LaTeX formulation (`LATEX`):
 
@@ -188,13 +189,16 @@ cut.write("triangle_cut.cbf")
 ```
 
 The graph examples accept an edge list or a [networkx](https://networkx.org) graph
-(`python -m pip install "misdp[examples] @ git+https://github.com/tpse-tuda/MISDP.git@v0.1.0"`
-installs networkx). Two things to know before you pass your own graph:
+(`python -m pip install "misdp[examples] @ git+https://github.com/tpse-tuda/MISDP.git@v0.2.0"`
+installs networkx). Three things to know before you pass your own graph:
 
 - In an edge list the nodes are the numbers `0` to `n - 1`, where `n` is the largest
   node plus one. `[(1, 2), (2, 3)]` therefore has four nodes: node `0` is there too,
   without an edge, and changes the result. Number your nodes from 0.
 - For other node names, such as strings, pass a networkx graph.
+- `REGISTRY["min_k_partitioning"].build(...)` keeps `lower=2, upper=2`, the part sizes
+  of its default instance, which most other graphs cannot meet. Pass `lower=None,
+  upper=None` for your own graph.
 
 `help(REGISTRY["max_cut"].build)` prints the parameters of an example; on the built site
 they are in the [API reference](api.md#misdp.examples).

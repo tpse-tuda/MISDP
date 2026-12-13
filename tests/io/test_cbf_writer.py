@@ -306,6 +306,20 @@ def test_empty_model() -> None:
     assert info.value.element == "empty"
 
 
+def test_a_file_read_cbf_reads_is_refused_when_written_back() -> None:
+    # #337: PSDVAR and PSDCON are capped one by one, but the written file holds both
+    # in PSDCON (1 001 000 entries), which read_cbf refused after write_cbf wrote it
+    cbf = "VER\n2\n\nOBJSENSE\nMIN\n\nPSDVAR\n1\n1000\n\nVAR\n1 1\nF 1\n"
+    ir = misdp.read_cbf(cbf + "\nPSDCON\n1\n1000\n")
+    message = (
+        "Model 'model': the file would hold 1001000 PSD block entries (PSDCON), more "
+        "than read_cbf reads (1000000)."
+    )
+    with pytest.raises(UnsupportedConstruct, match=f"^{re.escape(message)}") as info:
+        write_cbf_string(ir)
+    assert "cannot read back" in str(info.value)
+
+
 @pytest.mark.parametrize(
     ("ir", "what"),
     [
@@ -331,15 +345,15 @@ def test_empty_model() -> None:
     ],
     ids=["VAR", "CON", "PSDCON"],
 )
-def test_the_writer_refuses_more_than_the_cap(
+def test_the_writer_refuses_what_the_reader_refuses(
     monkeypatch: pytest.MonkeyPatch, ir: ProblemIR, what: str
 ) -> None:
-    # #337: every capped count, with a cap of 10
-    monkeypatch.setattr(cbf_writer, "_MAX_SCALARS", 10)
+    # #337: every count the reader caps, with a cap of 10 for both sides
+    monkeypatch.setattr(misdp.io.cbf_reader, "_MAX_SCALARS", 10)
     with pytest.raises(UnsupportedConstruct, match=re.escape(what)):
         write_cbf_string(ir)
-    monkeypatch.setattr(cbf_writer, "_MAX_SCALARS", 12)
-    write_cbf_string(ir)  # at the cap: fine
+    monkeypatch.setattr(misdp.io.cbf_reader, "_MAX_SCALARS", 12)
+    assert misdp.read_cbf(write_cbf_string(ir)).equivalent(ir)  # at the cap: fine
 
 
 @pytest.mark.parametrize(
