@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://misdp.de/errors/">
       
       
-        <link rel="prev" href="../concepts/">
+        <link rel="prev" href="../cli/">
       
       
         <link rel="next" href="../api/">
@@ -325,6 +325,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -586,6 +613,56 @@
     <span class="md-ellipsis">
       
         UnsupportedConstruct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-cbf-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading CBF files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading CBF files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cbferror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CbfError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbfparseerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CbfParseError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbfunsupportederror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CbfUnsupportedError
       
     </span>
   </a>
@@ -980,6 +1057,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-cbf-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading CBF files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading CBF files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cbferror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CbfError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbfparseerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CbfParseError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbfunsupportederror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CbfUnsupportedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-problem-data-ir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1111,7 +1238,7 @@
 
 
 <h1 id="error-reference">Error reference<a class="headerlink" href="#error-reference" title="Permanent link">&para;</a></h1>
-<p>This page lists the exceptions and warnings that this release raises, with a short example that
+<p>This page lists every exception and warning of the MISDP Modeling Framework, with a short example that
 triggers it and what to do about it. All of them are available as <code>ms.&lt;Name&gt;</code> and in
 <code>misdp.errors</code>.</p>
 <ul>
@@ -1127,7 +1254,8 @@ triggers it and what to do about it. All of them are available as <code>ms.&lt;N
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
 </code></pre></div>
 <p>Most errors are raised as soon as you write the faulty line. Some are raised only when the
-model is compiled, which <code>compile()</code>, <code>to_cbf()</code> and <code>write()</code> all do first. The entries say which.</p>
+model is compiled, which <code>compile()</code>, <code>to_cbf()</code>, <code>write()</code>, <code>to_latex()</code> and
+<code>to_python()</code> all do first. The entries say which.</p>
 <h2 id="catching-errors">Catching errors<a class="headerlink" href="#catching-errors" title="Permanent link">&para;</a></h2>
 <h3 id="misdperror"><code>MisdpError</code><a class="headerlink" href="#misdperror" title="Permanent link">&para;</a></h3>
 <p>The base class of all errors. Besides the message, every error has three attributes:</p>
@@ -1167,7 +1295,20 @@ remains for operands of other types, such as <code>x + "a"</code>, <code>x + Non
 <p>These come from building a model with the Python API.</p>
 <h3 id="modelingerror"><code>ModelingError</code><a class="headerlink" href="#modelingerror" title="Permanent link">&para;</a></h3>
 <p>The base class of all errors in this section, so <code>except ms.ModelingError</code> catches each
-of them.</p>
+of them. The framework raises plain <code>ModelingError</code> only when it looks for the model
+in a script, as <a href="../cli/#misdp-convert"><code>misdp convert</code></a> and <code>misdp to-latex FILE.py</code> do,
+and finds no top-level <code>Model</code>, or several and none named <code>model</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">Path</span><span class="p">(</span><span class="s2">"two_models.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+    <span class="s1">'import misdp as ms</span><span class="se">\n\n</span><span class="s1">m1 = ms.Model("a")</span><span class="se">\n</span><span class="s1">m2 = ms.Model("b")</span><span class="se">\n</span><span class="s1">'</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>misdp<span class="w"> </span>convert<span class="w"> </span>two_models.py
+<span class="go">misdp: error: The code defines 2 models ('m1', 'm2') and none is named 'model'. Assign the model to a variable named 'model', e.g. model = ms.Model(...).</span>
+</code></pre></div>
+<p><strong>What to do:</strong> assign the model you want to export to a top-level variable named
+<code>model</code>. A model kept only inside a list, a dict or a function is not found.</p>
 <h3 id="dimensionerror"><code>DimensionError</code><a class="headerlink" href="#dimensionerror" title="Permanent link">&para;</a></h3>
 <p>Sizes or shapes do not fit together, most often a matrix expression combined with a
 matrix of another size.</p>
@@ -1364,16 +1505,55 @@ argument of the wrong type.</p>
 </code></pre></div>
 <p><strong>What to do:</strong> follow the hint in the message. Use <code>==</code>, <code>&lt;=</code> or <code>&gt;=</code> constraints, give
 <code>add_constraint()</code> only constraints, and pass <code>optimize</code> a scalar linear expression.</p>
-<p>A different cause: the file would be too large. <code>ms.write_cbf</code>,
+<p>A different cause: the file would be larger than <code>ms.read_cbf</code> reads. <code>ms.write_cbf</code>,
 <code>to_cbf()</code> and <code>write()</code> refuse a file with more than <code>10**6</code> variables, more than
 <code>10**6</code> constraint rows (bound rows included), or more than <code>10**6</code> lower-triangle
-entries of all PSD blocks together.
+entries of all PSD blocks together, so the framework never writes a file it cannot read back.
 As far as PSD entries go, a single block of size at most 1413 fits (a larger one is
 already an <a href="#irvalidationerror"><code>IRValidationError</code></a>, I9), but two blocks of size 1000 do
 not:</p>
-<div class="highlight"><pre><span></span><code>misdp.errors.UnsupportedConstruct: Model 'big': the file would hold 1001000 PSD block entries (PSDCON), more than misdp supports (1000000). Make the model smaller.
+<div class="highlight"><pre><span></span><code>misdp.errors.UnsupportedConstruct: Model 'big': the file would hold 1001000 PSD block entries (PSDCON), more than read_cbf reads (1000000). misdp writes no file that it cannot read back; make the model smaller.
 </code></pre></div>
 <p><strong>What to do:</strong> make the model smaller.</p>
+<h2 id="reading-cbf-files">Reading CBF files<a class="headerlink" href="#reading-cbf-files" title="Permanent link">&para;</a></h2>
+<p>These come from <code>ms.read_cbf</code> and from commands that read files, such as
+<a href="../cli/#misdp-check"><code>misdp check</code></a>.</p>
+<h3 id="cbferror"><code>CbfError</code><a class="headerlink" href="#cbferror" title="Permanent link">&para;</a></h3>
+<p>The base class of both errors below. Both have the attributes <code>line_number</code> (1-based) and
+<code>line</code> (the text of that line). <code>str(err)</code> starts with <code>line &lt;n&gt;:</code>; the attribute
+<code>message</code> holds the text without that prefix.</p>
+<p><strong>What to do:</strong> catch <code>ms.CbfError</code> to handle any file that the framework cannot read, whether
+it is broken or uses a feature it does not support.</p>
+<h3 id="cbfparseerror"><code>CbfParseError</code><a class="headerlink" href="#cbfparseerror" title="Permanent link">&para;</a></h3>
+<p>The file is not valid CBF: for example a count that does not match what follows, a
+misspelled or lower-case keyword, a missing <code>VER</code>, keywords in the wrong order, or a
+number that is not a number.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"bad.cbf"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"VER</span><span class="se">\n</span><span class="s2">3</span><span class="se">\n</span><span class="s2">OBJSENSE</span><span class="se">\n</span><span class="s2">MIN</span><span class="se">\n</span><span class="s2">VAR</span><span class="se">\n</span><span class="s2">2 1</span><span class="se">\n</span><span class="s2">F 1</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ms</span><span class="o">.</span><span class="n">read_cbf</span><span class="p">(</span><span class="s2">"bad.cbf"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.CbfParseError</span>: <span class="n">line 6: Keyword 'VAR': the header announces 2 variables, but the cones hold 1.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> open the file at the line in the message and correct it there, using the
+hint and the <a href="http://cblib.zib.de/doc/format2.pdf">CBF specification</a>. If a program wrote
+the file, fix that program rather than the file. Note: <code>read_cbf</code> treats a string as a
+file name only if the file exists or the name ends in <code>.cbf</code>; any other string is parsed
+as CBF text. So a mistyped path without the <code>.cbf</code> ending gives a <code>CbfParseError</code>, while a
+missing file whose name ends in <code>.cbf</code> raises Python's <code>FileNotFoundError</code>, which is not a
+<code>CbfError</code>.</p>
+<h3 id="cbfunsupportederror"><code>CbfUnsupportedError</code><a class="headerlink" href="#cbfunsupportederror" title="Permanent link">&para;</a></h3>
+<p>The file is valid CBF but uses a feature that the framework cannot represent: most often a cone
+other than <code>F</code>, <code>L+</code>, <code>L-</code> and <code>L=</code> (such as the second-order cone <code>Q</code>), but also power
+cones, SCIP-SDP's rank-1 keywords and <code>VER</code> above 3.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"soc.cbf"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"VER</span><span class="se">\n</span><span class="s2">3</span><span class="se">\n</span><span class="s2">OBJSENSE</span><span class="se">\n</span><span class="s2">MIN</span><span class="se">\n</span><span class="s2">VAR</span><span class="se">\n</span><span class="s2">3 1</span><span class="se">\n</span><span class="s2">Q 3</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ms</span><span class="o">.</span><span class="n">read_cbf</span><span class="p">(</span><span class="s2">"soc.cbf"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">misdp.errors.CbfUnsupportedError</span>: <span class="n">line 7: Keyword 'VAR': cone 'Q' is not supported; misdp reads only the cones F, L+, L- and L=.</span>
+</code></pre></div>
+<p><strong>What to do:</strong> the file itself is fine. Write the problem with linear and PSD constraints
+only (a second-order cone, for example, becomes a PSD block through its Schur complement),
+or use a tool that supports the feature.</p>
 <h2 id="the-problem-data-ir">The problem data (IR)<a class="headerlink" href="#the-problem-data-ir" title="Permanent link">&para;</a></h2>
 <h3 id="irvalidationerror"><code>IRValidationError</code><a class="headerlink" href="#irvalidationerror" title="Permanent link">&para;</a></h3>
 <p>A <a href="../api/"><code>ProblemIR</code></a> breaks one of its rules. <code>ProblemIR.validate()</code> (which
@@ -1418,7 +1598,23 @@ block without variables, and then refuses the file. Such coefficients also get a
 <a href="#numericswarning"><code>NumericsWarning</code></a>.</p>
 <p><strong>What to do:</strong> read the message; it says what was ignored or dropped. Here: remove the
 constant constraint (check the matrix yourself, e.g. with <code>numpy.linalg.eigvalsh</code>). For
-a block of tiny coefficients, rescale the constraint or remove it.</p>
+a block of tiny coefficients, rescale the constraint or remove it. Other
+plain warnings come from <code>read_cbf</code> (a file with <code>CHANGE</code>, of which only the first problem
+is read; constraint rows in the free cone <code>F</code>, which are dropped; annotations that do not
+fit the file) and from <code>to_latex</code>. A constraint group prints its rows instead, with a
+warning, if its LaTeX uses a command that can read or write files or run programs
+(including <code>\label</code>, <code>\ref</code> and the other commands that use the <code>.aux</code> file), a <code>\begin</code>,
+<code>\end</code> or brace without a partner, a <code>\par</code> or blank line, or a lone surrogate such as
+<code>"\ud800"</code> (a <code>str</code> can hold it, UTF-8 cannot; the warning names it).</p>
+<p><code>read_cbf</code>, <code>Model.read</code>, <code>misdp to-latex</code> and <code>misdp to-python</code> also warn once per file
+when they drop the LaTeX of constraint groups, for example:</p>
+<div class="highlight"><pre><span></span><code>CBF file: the LaTeX of 4 constraint group(s) ('g0', 'g1', 'g2', ...) is dropped; names, rows and blocks are kept. ...
+</code></pre></div>
+<p>Group LaTeX from a file is untrusted input: <code>to_latex</code> prints it verbatim, and TeX can read
+any file you can read when you compile it. <strong>What to do:</strong> nothing for a file from someone
+else; its groups print their rows instead. For a file you trust, such as one you wrote
+yourself, pass <code>trust_latex=True</code> (<code>--trust-latex</code> on the command line) to keep the LaTeX.
+A model you build in Python keeps its group LaTeX.</p>
 <h3 id="objectivereplacedwarning"><code>ObjectiveReplacedWarning</code><a class="headerlink" href="#objectivereplacedwarning" title="Permanent link">&para;</a></h3>
 <p><code>optimize</code> was called on a model that already has an objective. The last
 call wins.</p>

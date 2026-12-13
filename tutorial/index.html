@@ -419,6 +419,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../errors/" class="md-nav__link">
         
   
@@ -594,8 +621,9 @@ s.t.  X ⪰ 0
 <li><code>X &gt;&gt; 0</code> is the constraint "X is positive semidefinite".</li>
 <li><code>stable_set.add_constraint(...)</code> with a generator adds one constraint per edge. Because you gave a
   <code>name</code>, they form a <em>constraint group</em> called <code>edge</code>, with members <code>edge[0]</code> and
-  <code>edge[1]</code>. The optional <code>latex</code> string describes the whole group; the CBF file stores it
-  in its annotation comments.</li>
+  <code>edge[1]</code>. The optional <code>latex</code> string describes the whole group; the LaTeX export uses
+  it. A CBF file stores it too, but reading the file back drops it unless you ask for
+  it (see <a href="../getting-started/#read-a-file-back">Read a file back</a>).</li>
 <li><code>ms.trace(X)</code> is the sum of the diagonal entries.</li>
 </ul>
 <p><code>print(stable_set.summary())</code> shows what the model contains:</p>
@@ -697,7 +725,7 @@ exact. On the 5-cycle the optimum is 4.</p>
   <code>X[u, v] == 1 - 2 * z_uv</code>. That gives the same problem with more variables; the expression is simpler.</li>
 </ul>
 <h2 id="example-collection">Example collection<a class="headerlink" href="#example-collection" title="Permanent link">&para;</a></h2>
-<p><code>misdp.examples.REGISTRY</code> holds these three examples. Each entry is a module with a
+<p><code>misdp.examples.REGISTRY</code> holds these and more examples. Each entry is a module with a
 <code>build(...)</code> function, the expected optimum of its default instance (<code>EXPECTED_OPTIMUM</code>),
 a title and a reference (<code>TITLE</code>, <code>REFERENCE</code>) and the LaTeX formulation (<code>LATEX</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">misdp.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">REGISTRY</span>
@@ -709,13 +737,16 @@ a title and a reference (<code>TITLE</code>, <code>REFERENCE</code>) and the LaT
 <span class="n">cut</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"triangle_cut.cbf"</span><span class="p">)</span>
 </code></pre></div>
 <p>The graph examples accept an edge list or a <a href="https://networkx.org">networkx</a> graph
-(<code>python -m pip install "misdp[examples] @ git+https://github.com/tpse-tuda/MISDP.git@v0.1.0"</code>
-installs networkx). Two things to know before you pass your own graph:</p>
+(<code>python -m pip install "misdp[examples] @ git+https://github.com/tpse-tuda/MISDP.git@v0.2.0"</code>
+installs networkx). Three things to know before you pass your own graph:</p>
 <ul>
 <li>In an edge list the nodes are the numbers <code>0</code> to <code>n - 1</code>, where <code>n</code> is the largest
   node plus one. <code>[(1, 2), (2, 3)]</code> therefore has four nodes: node <code>0</code> is there too,
   without an edge, and changes the result. Number your nodes from 0.</li>
 <li>For other node names, such as strings, pass a networkx graph.</li>
+<li><code>REGISTRY["min_k_partitioning"].build(...)</code> keeps <code>lower=2, upper=2</code>, the part sizes
+  of its default instance, which most other graphs cannot meet. Pass <code>lower=None,
+  upper=None</code> for your own graph.</li>
 </ul>
 <p><code>help(REGISTRY["max_cut"].build)</code> prints the parameters of an example; on the built site
 they are in the <a href="../api/#misdp.examples">API reference</a>.</p>

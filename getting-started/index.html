@@ -351,6 +351,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-a-file-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read a file back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -411,6 +422,33 @@
     
   
     Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
   
 
     
@@ -548,6 +586,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-a-file-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read a file back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -586,7 +635,7 @@
 <p>Create a virtual environment and install the MISDP Modeling Framework (package <code>misdp</code>) from GitHub:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.1.0"</span>
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.2.0"</span>
 </code></pre></div>
 <p>On Windows, create the environment with <code>py -3.12 -m venv .venv</code> (or <code>-3.13</code>) and
 activate it with <code>.venv\Scripts\activate</code> instead. Plain <code>py</code> takes the newest installed
@@ -594,10 +643,11 @@ Python, which may be newer than the versions the framework is tested with; <code
 installed ones. If PowerShell says that running scripts is disabled, run
 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, or use the Command Prompt.
 Inside the activated environment, <code>python</code> is the environment's Python on every system.
-If Windows blocks the <code>pip</code> launcher in <code>.venv\Scripts</code> (Smart App Control can),
-<code>python -m pip</code> does the same.</p>
-<p>The <code>@v0.1.0</code> at the end installs this release. Without it, pip installs the current
-state of the <code>main</code> branch.</p>
+If Windows blocks the <code>pip</code> or <code>misdp</code> launchers in <code>.venv\Scripts</code> (Smart App Control
+can), <code>python -m pip</code> and <code>python -m misdp</code> do the same.</p>
+<p>The <code>@v0.2.0</code> at the end installs this release. Without it, pip installs the current
+state of the <code>main</code> branch. If an older version is installed, pip keeps it; add
+<code>--force-reinstall --no-deps</code> to the command to switch to this release.</p>
 <p>Check that it worked:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import misdp; print(misdp.__version__)"</span>
 </code></pre></div>
@@ -684,10 +734,27 @@ SCIP-SDP installed, run:</p>
 <div class="highlight"><pre><span></span><code>scipsdp<span class="w"> </span>-c<span class="w"> </span><span class="s2">"read beispiel_a.cbf optimize display solution quit"</span>
 </code></pre></div>
 <p>SCIP-SDP reports <code>optimal solution found</code> and <code>objective value: 4</code> (checked with SCIP-SDP 4.4.0).</p>
+<h2 id="read-a-file-back">Read a file back<a class="headerlink" href="#read-a-file-back" title="Permanent link">&para;</a></h2>
+<p>The framework also reads CBF files. Thanks to the comment lines, the model comes back with your
+names, and you can turn it into Python code or LaTeX. Run this in the same folder, for
+example as <code>read_back.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
+
+<span class="n">m2</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">to_python</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
+</code></pre></div>
+<p>One thing does not come back by default: the LaTeX text of a constraint group
+(<code>m.add_constraint(..., latex=...)</code>, see the <a href="../tutorial/">Tutorial</a>). Someone else's file could
+put any TeX there, so the framework drops it with a warning and writes each constraint out
+instead. For a file you wrote yourself, such as the <code>stable_set.cbf</code> of the tutorial,
+keep it with <code>ms.Model.read("stable_set.cbf", trust_latex=True)</code>.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The <a href="../tutorial/">Tutorial</a> builds three classic models step by step.</li>
 <li><a href="../concepts/">Concepts</a> explains what happens between your code and the file.</li>
+<li>The <a href="../cli/">Command line</a> page covers the <code>misdp</code> command, which checks CBF files,
+  turns them into Python code or LaTeX, and turns model scripts into CBF files.</li>
 <li>The <a href="../api/">API reference</a> explains the everyday syntax, with the full parameter
   lists below it; in Python, <code>help(ms.Model)</code> shows the same text.</li>
 </ul>

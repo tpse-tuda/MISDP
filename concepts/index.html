@@ -16,7 +16,7 @@
         <link rel="prev" href="../tutorial/">
       
       
-        <link rel="next" href="../errors/">
+        <link rel="next" href="../cli/">
       
       
         
@@ -491,6 +491,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../errors/" class="md-nav__link">
         
   
@@ -794,7 +821,8 @@ When you leave them out, the framework uses <code>x0</code>, <code>x1</code>, ..
 scalars, <code>v0</code>, <code>X0</code>, ... for vectors and matrices, and <code>c0</code>, <code>psd0</code>, ... for constraints.</p>
 <p><code>m.add_constraint(...)</code> with a <code>name</code> (or <code>latex</code>) creates a <em>constraint group</em>, also for a single
 constraint. With several constraints the members are called <code>name[0]</code>, <code>name[1]</code>, ..., and the group keeps the <code>latex</code>
-string that describes all of them. Use <code>m.add_constraint(constraint, name="cap", group=False)</code> to name one constraint
+string that describes all of them. The LaTeX export prints the group's formula instead of
+every single row. Use <code>m.add_constraint(constraint, name="cap", group=False)</code> to name one constraint
 without creating a group.</p>
 <h2 id="bounds-and-binary-variables">Bounds and binary variables<a class="headerlink" href="#bounds-and-binary-variables" title="Permanent link">&para;</a></h2>
 <p>Bounds live on the variable (<code>add_var(..., lb=0, ub=10)</code> or <code>set_bounds</code>). CBF has no
@@ -803,7 +831,10 @@ binary variable is an integer variable with bounds 0 and 1.</p>
 <h2 id="the-pipeline-user-api-ir-writer">The pipeline: user API → IR → writer<a class="headerlink" href="#the-pipeline-user-api-ir-writer" title="Permanent link">&para;</a></h2>
 <p>Your model never goes straight to the file. It passes through an <em>intermediate
 representation</em> (IR), the class <code>misdp.ProblemIR</code>:</p>
-<div class="highlight"><pre><span></span><code> your code ─► Model ─► compile() ─► ProblemIR ─► CBF writer ─► .cbf file ─► SCIP-SDP
+<div class="highlight"><pre><span></span><code> your code ─► Model ─► compile() ─► ProblemIR ─┬─► CBF writer ─► .cbf file ─► SCIP-SDP
+                                       ▲        ├─► LaTeX export   (to_latex)
+ .cbf file ─► CBF reader (read_cbf) ───┘        ├─► Python code    (to_python)
+                                                └─► Model rebuild  (Model.from_ir)
 </code></pre></div>
 <ol>
 <li><strong>User API</strong> (<code>misdp.core</code>): <code>Model</code>, variables, expressions and constraints. This layer
@@ -813,7 +844,8 @@ representation</em> (IR), the class <code>misdp.ProblemIR</code>:</p>
    and orders the rows by cone (<code>L=</code>, <code>L+</code>, <code>L-</code>). Bounds stay on the variables; the writer
    turns them into rows.</li>
 <li><strong>IR</strong> (<code>misdp.ir</code>): frozen dataclasses that hold the mathematical problem plus metadata
-   (names, vector and matrix structure, groups). The writer reads only the IR.</li>
+   (names, vector and matrix structure, groups). Every other part of the framework reads or
+   produces only the IR.</li>
 <li><strong>Writer</strong> (<code>misdp.io</code>): <code>write_cbf</code> turns the IR into CBF version 2 text. The same model
    built in the same order always gives a byte-identical file.</li>
 </ol>
@@ -823,8 +855,10 @@ representation</em> (IR), the class <code>misdp.ProblemIR</code>:</p>
 
 <span class="n">ir</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">compile</span><span class="p">()</span>  <span class="c1"># ProblemIR</span>
 <span class="n">text</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">write_cbf</span><span class="p">(</span><span class="n">ir</span><span class="p">)</span>  <span class="c1"># CBF text (or ms.write_cbf(ir, "file.cbf"))</span>
-<span class="k">assert</span> <span class="n">text</span> <span class="o">==</span> <span class="n">m</span><span class="o">.</span><span class="n">to_cbf</span><span class="p">()</span>  <span class="c1"># the same file as the model writes</span>
+<span class="k">assert</span> <span class="n">ms</span><span class="o">.</span><span class="n">read_cbf</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">==</span> <span class="n">ir</span>  <span class="c1"># the reader gives the same IR back</span>
 </code></pre></div>
+<p>The reader works the other way round, so a CBF file can come back as a <code>Model</code>
+(<code>ms.Model.read</code>), Python code or LaTeX.</p>
 <h2 id="annotations">Annotations<a class="headerlink" href="#annotations" title="Permanent link">&para;</a></h2>
 <p>CBF has no place for names or structure, so the framework stores them in comment lines at the top
 of the file, before <code>VER</code>:</p>
@@ -832,8 +866,8 @@ of the file, before <code>VER</code>:</p>
 # misdp-model {"name": "beispiel_a", "sense": "MIN", "has_objective": true}
 # misdp-var 0 "y1"
 </code></pre></div>
-<p>Solvers skip comment lines. They keep your names, vector and matrix variables and
-constraint groups in the file. <code>m.write(path, annotate=False)</code> leaves them out.</p>
+<p>Solvers skip comment lines. The reader uses them to restore names, vector and matrix
+variables and constraint groups. <code>m.write(path, annotate=False)</code> leaves them out.</p>
 <h2 id="errors-and-warnings">Errors and warnings<a class="headerlink" href="#errors-and-warnings" title="Permanent link">&para;</a></h2>
 <p>All errors derive from <code>ms.MisdpError</code>; modeling mistakes raise a subclass of
 <code>ms.ModelingError</code>. Each message names the element by your name and usually suggests a fix.

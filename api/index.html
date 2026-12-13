@@ -326,6 +326,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../errors/" class="md-nav__link">
         
   
@@ -546,6 +573,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-files-and-translating-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading files and translating back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -680,6 +718,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#misdp.Model.read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misdp.Model.from_ir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_ir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misdp.Model.to_python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misdp.Model.to_latex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_latex
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -701,6 +783,17 @@
   
     <nav class="md-nav" aria-label="Functions">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misdp.read_cbf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_cbf
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#misdp.matrix" class="md-nav__link">
@@ -1008,6 +1101,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-files-and-translating-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading files and translating back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1142,6 +1246,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#misdp.Model.read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misdp.Model.from_ir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_ir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misdp.Model.to_python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misdp.Model.to_latex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_latex
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1163,6 +1311,17 @@
   
     <nav class="md-nav" aria-label="Functions">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#misdp.read_cbf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_cbf
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#misdp.matrix" class="md-nav__link">
@@ -1392,6 +1551,14 @@ same text.</p>
 <td>write the CBF file</td>
 <td><code>m.write("model.cbf")</code>, or <code>m.to_cbf()</code> for the text</td>
 </tr>
+<tr>
+<td>read a CBF file</td>
+<td><code>m = ms.Model.read("model.cbf")</code></td>
+</tr>
+<tr>
+<td>get Python code or LaTeX</td>
+<td><code>m.to_python()</code>, <code>m.to_latex()</code></td>
+</tr>
 </tbody>
 </table>
 <h2 id="model">Model<a class="headerlink" href="#model" title="Permanent link">&para;</a></h2>
@@ -1542,6 +1709,50 @@ for a vector, <code>y.sum()</code> or <code>a @ y</code>.</p>
 <li><code>m.compile()</code> checks the model and returns its canonical form, a
   <a href="#misdp.ir.ProblemIR"><code>ProblemIR</code></a>. <code>write</code> and <code>to_cbf</code> call it for you; you need it
   only to look at the model as the writer sees it.</li>
+</ul>
+<h2 id="reading-files-and-translating-back">Reading files and translating back<a class="headerlink" href="#reading-files-and-translating-back" title="Permanent link">&para;</a></h2>
+<p><code>ms.Model.read</code> reads a CBF file into a new model. Thanks to the <code># misdp-</code> comments,
+names, vector and matrix variables and constraint groups come back. <code>to_python</code> and
+<code>to_latex</code> turn a model into Python code or LaTeX.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"beispiel_a"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y1</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y1"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y2</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y2"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="n">y1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y2</span><span class="p">]])</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"psd"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y1</span> <span class="o">+</span> <span class="n">y2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span>
+<span class="go">&lt;Model 'beispiel_a': 2 variables (2 integer), 0 linear constraints, 1 PSD constraint (2×2), minimize&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">to_python</span><span class="p">())</span>
+<span class="go"># Generated by misdp ...</span>
+<span class="go">import misdp as ms</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">model = ms.Model("beispiel_a")</span>
+<span class="go">y1 = model.add_var("y1", vtype="integer")</span>
+<span class="go">y2 = model.add_var("y2", vtype="integer")</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">model.add_constraint(ms.matrix([[y1, 1.5], [1.5, y2]]) &gt;&gt; 0, name="psd")</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">model.optimize(y1 + y2)</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
+<span class="go">% Generated by misdp ... from model 'beispiel_a'</span>
+<span class="go">\begin{align*}</span>
+<span class="go">\min \quad &amp; y_{1} + y_{2} \\</span>
+<span class="go">\text{s.t.} \quad &amp; \begin{bmatrix} y_{1} &amp; 1.5 \\ 1.5 &amp; y_{2} \end{bmatrix} \succeq 0 \\</span>
+<span class="go">&amp; y_{1}, y_{2} \in \mathbb{Z}</span>
+<span class="go">\end{align*}</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+</code></pre></div>
+<ul>
+<li><code>ms.Model.read(path)</code> returns a <code>Model</code>; <code>ms.read_cbf(path)</code> returns the canonical form
+  (<code>ProblemIR</code>) instead. Both read files from other tools too; without the comments the
+  variables are called <code>x0</code>, <code>x1</code>, ...</li>
+<li><code>to_latex(standalone=True)</code> returns a complete LaTeX document instead of a formula block.</li>
+<li>The LaTeX of constraint groups in a file is dropped with a warning, because someone
+  else's file could put any TeX there. For a file you trust, pass <code>trust_latex=True</code>.</li>
+<li>The <a href="../cli/">command line</a> does the same without Python: <code>misdp check</code>,
+  <code>misdp to-python</code>, <code>misdp to-latex</code> and <code>misdp convert</code>.</li>
 </ul>
 <h2 id="details">Details<a class="headerlink" href="#details" title="Permanent link">&para;</a></h2>
 <h3 id="model_1">Model<a class="headerlink" href="#model_1" title="Permanent link">&para;</a></h3>
@@ -2886,8 +3097,8 @@ once (issue #85).</p>
             <td>
               <div class="doc-md-description">
                 <p>The file would hold more variables, constraint rows (bound rows
-included) or lower-triangle PSD block entries than misdp supports
-(10**6 each).</p>
+included) or lower-triangle PSD block entries than <code>read_cbf</code> reads
+(10**6 each), so misdp could not read it back.</p>
               </div>
             </td>
           </tr>
@@ -3033,8 +3244,8 @@ included) or lower-triangle PSD block entries than misdp supports
             <td>
               <div class="doc-md-description">
                 <p>The file would hold more variables, constraint rows (bound rows
-included) or lower-triangle PSD block entries than misdp supports
-(10**6 each).</p>
+included) or lower-triangle PSD block entries than <code>read_cbf</code> reads
+(10**6 each), so misdp could not read it back.</p>
               </div>
             </td>
           </tr>
@@ -3057,6 +3268,322 @@ included) or lower-triangle PSD block entries than misdp supports
 
 </div>
 
+<div class="doc doc-object doc-function">
+
+
+<h5 id="misdp.Model.read" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#misdp.Model.read" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">trust_latex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Model</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a CBF file into a new model.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> or path - like</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The CBF file.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>trust_latex</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Keep the LaTeX of constraint groups from the file; see
+<a class="autorefs autorefs-internal" title="misdp.read_cbf" href="#misdp.read_cbf"><code>read_cbf</code></a>. Pass <code>True</code> only for files you
+trust.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="misdp.Model (misdp.core.model.Model)" href="#misdp.Model">Model</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The model; names and groups are restored from annotations if present.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="misdp.Model.from_ir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">from_ir</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#misdp.Model.from_ir" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">from_ir</span><span class="p">(</span><span class="n">ir</span><span class="p">:</span> <span class="n">ProblemIR</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Model</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Build a model from an intermediate representation.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ir</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="misdp.ir.ProblemIR
+
+
+  
+      dataclass
+  " href="#misdp.ir.ProblemIR">ProblemIR</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The problem, e.g. from <a class="autorefs autorefs-internal" title="misdp.read_cbf" href="#misdp.read_cbf"><code>misdp.read_cbf</code></a>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="misdp.Model (misdp.core.model.Model)" href="#misdp.Model">Model</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A new model whose <code>compile()</code> is equivalent to <code>ir</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="misdp.Model.to_python" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_python</span>
+
+
+<a href="#misdp.Model.to_python" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_python</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return Python code that rebuilds this model with the misdp API.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Python source code.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="misdp.Model.to_latex" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_latex</span>
+
+
+<a href="#misdp.Model.to_latex" class="headerlink" title="Permanent link">&para;</a></h5>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">to_latex</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span> <span class="n">standalone</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">max_rows_per_group</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the model as LaTeX.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>standalone</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Return a complete document instead of a formula block.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_rows_per_group</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Groups without LaTeX source show at most this many rows.</p>
+              </div>
+            </td>
+            <td>
+                  <code>3</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>LaTeX source.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
 
 
   </div>
@@ -3065,6 +3592,178 @@ included) or lower-triangle PSD block entries than misdp supports
 
 </div><h3 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h3>
 
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="misdp.read_cbf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">misdp.read_cbf</span>
+
+
+<a href="#misdp.read_cbf" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_cbf</span><span class="p">(</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">trust_latex</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProblemIR</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Read a CBF file (versions 1 to 3, without power cones) from a file or a string.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>source</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> or path - like</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A path-like object is always a file. A <code>str</code> is a file name if that
+file exists or the string ends with <code>.cbf</code> (any case); otherwise it is
+CBF text.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>trust_latex</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Keep the LaTeX of constraint groups from the annotations. Group LaTeX is
+untrusted input: <code>to_latex</code> prints it verbatim, so a foreign file could put
+any TeX into a document you compile (issue #97). Pass <code>True</code> only for files
+you trust, such as your own.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="misdp.ir.ProblemIR
+
+
+  
+      dataclass
+  " href="#misdp.ir.ProblemIR">ProblemIR</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The problem, validated. Annotation comments, if present,
+restore the names, vector and matrix variables, groups and bounds.
+Otherwise variables are named <code>x0, x1, ...</code>, rows <code>r0, ...</code> and blocks
+<code>psd0, ...</code>, bound-like rows stay rows, and the model is named after the
+file (<code>"model"</code> for CBF text). Each <code>PSDVAR</code> <code>t</code> becomes free
+variables <code>PSDVAR{t}[k,m]</code>, a matrix variable and a PSD block
+<code>PSDVAR{t}</code>. Without <code>trust_latex=True</code> every group's <code>latex</code> is
+<code>None</code>; group names, rows and blocks are kept.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="misdp.errors.CbfParseError">CbfParseError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The file is not valid CBF.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="misdp.errors.CbfUnsupportedError">CbfUnsupportedError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The file uses a feature misdp cannot represent (e.g. second-order cones),
+or it declares more than 10**6 scalar variables, rows, variables from
+<code>PSDVAR</code> matrices or lower-triangle entries of <code>PSDCON</code> matrices
+(issue #114).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Warns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="misdp.errors.MisdpWarning">MisdpWarning</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Rows in the free cone <code>F</code> are dropped; annotations that do not fit the
+problem are ignored; group LaTeX is dropped (one warning per file, only
+without <code>trust_latex=True</code> and if a group has LaTeX).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 
@@ -3842,7 +4541,7 @@ variable (I5); vector and matrix variables cover disjoint index ranges with
 matching entry names (I6); group indices are valid and each row or block is
 in at most one group (I7); a feasibility problem has no objective data
 (I8); PSD blocks and matrix variables have size at least 1, and a PSD block
-at most 1413, the largest that a CBF file of misdp holds (I9); rows are
+at most 1413, the largest that the CBF reader accepts (I9); rows are
 grouped by cone in the order <code>L=</code>, <code>L+</code>, <code>L-</code> (I10).</p>
 <p>All problems are collected before raising. Each problem starts with the
 invariant it violates (<code>"I3: ..."</code>), or with <code>"Types: ..."</code> when a
