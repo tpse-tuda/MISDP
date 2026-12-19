@@ -52,21 +52,21 @@ A second one with two integer variables and a 2x2 matrix:
 ```python
 import misdp as ms
 
-m = ms.Model("beispiel_a")
+m = ms.Model("example_a")
 y1 = m.add_var("y1", vtype="integer")
 y2 = m.add_var("y2", vtype="integer")
 m.add_constraint(ms.matrix([[y1, 1.5], [1.5, y2]]) >> 0)  # 2x2 matrix is PSD
 m.optimize(y1 + y2)
-m.write("beispiel_a.cbf")  # optimum 4, e.g. y = (1, 3)
+m.write("example_a.cbf")  # optimum 4, e.g. y = (1, 3)
 ```
 
 The scripts print nothing; they write the CBF files. Solve a file with SCIP-SDP:
-`scipsdp -c "read beispiel_a.cbf optimize quit"`. The framework does not install SCIP-SDP.
+`scipsdp -c "read example_a.cbf optimize quit"`. The framework does not install SCIP-SDP.
 
 `m.compile()` returns the canonical form of the model (a `ProblemIR`) that the writer reads,
 and `m.to_cbf()` returns the file content as a string. `help(ms.Model)` shows the full API.
 
-More examples are in `misdp.examples`: Beispiel A, stable set, Max-Cut, a dual LMI,
+More examples are in `misdp.examples`: Example A, stable set, Max-Cut, a dual LMI,
 truss topology design, cardinality-constrained least squares and min-k partitioning, each
 with its LaTeX formulation and known optimum.
 
@@ -75,7 +75,7 @@ with its LaTeX formulation and known optimum.
 ```python
 import misdp as ms
 
-m2 = ms.Model.read("beispiel_a.cbf")  # names come back from the comment lines
+m2 = ms.Model.read("example_a.cbf")  # names come back from the comment lines
 print(m2.to_python())  # Python code that builds the model
 print(m2.to_latex())  # the LaTeX formulation
 ```
@@ -85,9 +85,9 @@ print(m2.to_latex())  # the LaTeX formulation
 Installing the framework also installs the `misdp` command:
 
 ```bash
-misdp check beispiel_a.cbf        # read a CBF file and print a summary
-misdp to-python beispiel_a.cbf    # Python code that builds the model
-misdp to-latex beispiel_a.cbf     # LaTeX formulation
+misdp check example_a.cbf        # read a CBF file and print a summary
+misdp to-python example_a.cbf    # Python code that builds the model
+misdp to-latex example_a.cbf     # LaTeX formulation
 misdp convert model.py            # run a model script and write model.cbf
 ```
 

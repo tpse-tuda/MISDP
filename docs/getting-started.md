@@ -28,6 +28,16 @@ The `@v0.2.0` at the end installs this release. Without it, pip installs the cur
 state of the `main` branch. If an older version is installed, pip keeps it; add
 `--force-reinstall --no-deps` to the command to switch to this release.
 
+With conda instead of venv, create a conda environment and install the framework into it
+with pip (there is no conda package). Installing `numpy` and `scipy` with conda first lets
+pip reuse them:
+
+```bash
+conda create -n misdp python=3.12 numpy scipy git
+conda activate misdp
+python -m pip install "misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.2.0"
+```
+
 Check that it worked:
 
 ```bash
@@ -54,14 +64,14 @@ Save this as `first_model.py` and run it with `python first_model.py`:
 ```python
 import misdp as ms
 
-m = ms.Model("beispiel_a")
+m = ms.Model("example_a")
 y1 = m.add_var("y1", vtype="integer")
 y2 = m.add_var("y2", vtype="integer")
 m.add_constraint(ms.matrix([[y1, 1.5], [1.5, y2]]) >> 0, name="lmi")
 m.optimize(y1 + y2)
 
 print(m.summary())
-m.write("beispiel_a.cbf")
+m.write("example_a.cbf")
 ```
 
 Line by line:
@@ -77,7 +87,7 @@ Line by line:
 
 ## The CBF file
 
-`beispiel_a.cbf` is a plain text file in the
+`example_a.cbf` is a plain text file in the
 [Conic Benchmark Format](http://cblib.zib.de/doc/format2.pdf), version 2. It starts with a
 few comment lines (`# misdp-...`) that store the names you chose; solvers ignore them. Here
 is the rest, the problem itself:
@@ -130,7 +140,7 @@ and it is installed separately (see the build instructions in its repository). W
 SCIP-SDP installed, run:
 
 ```bash
-scipsdp -c "read beispiel_a.cbf optimize display solution quit"
+scipsdp -c "read example_a.cbf optimize display solution quit"
 ```
 
 SCIP-SDP reports `optimal solution found` and `objective value: 4` (checked with SCIP-SDP 4.4.0).
@@ -144,7 +154,7 @@ example as `read_back.py`:
 ```python
 import misdp as ms
 
-m2 = ms.Model.read("beispiel_a.cbf")
+m2 = ms.Model.read("example_a.cbf")
 print(m2.to_python())
 print(m2.to_latex())
 ```

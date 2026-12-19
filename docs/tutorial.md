@@ -1,7 +1,7 @@
 # Tutorial
 
 This tutorial builds three models step by step: the stable set example of the project
-slides, Beispiel A, and Max-Cut. All three are also in the example collection
+slides, Example A, and Max-Cut. All three are also in the example collection
 `misdp.examples` (see [Example collection](#example-collection) at the end). Install
 the MISDP Modeling Framework first ([Getting started](getting-started.md)).
 
@@ -63,9 +63,9 @@ print(stable_set.summary())
 > (here 2). An exact formulation needs `rank(X) = 1`; rank-1 constraints are out of scope
 > for the framework. The example stays because it shows the modeling features in a few lines.
 
-## Beispiel A: matrices from variables and numbers
+## Example A: matrices from variables and numbers
 
-Beispiel A comes from the project briefing. It has two integer variables and one 2×2
+Example A comes from the project briefing. It has two integer variables and one 2×2
 linear matrix inequality (LMI):
 
 ```text
@@ -88,8 +88,8 @@ beispiel_a.add_constraint(ms.matrix([[y1, 1.5], [1.5, y2]]) >> 0)
 beispiel_a.optimize(y1 + y2)
 ```
 
-Papers often write an LMI in the form `y1 A1 + y2 A2 + D ⪰ 0` with constant matrices. You
-can write it exactly like that with numpy arrays; a variable times an array is a matrix
+Papers often write an LMI in the form `A1 y1 + A2 y2 + D ⪰ 0` with constant matrices. You
+can write it exactly like that with numpy arrays; an array times a variable is a matrix
 expression:
 
 ```python
@@ -102,7 +102,7 @@ D = np.array([[0.0, 1.5], [1.5, 0.0]])
 paper_form = ms.Model("beispiel_a")
 z1 = paper_form.add_var("y1", vtype="integer")
 z2 = paper_form.add_var("y2", vtype="integer")
-paper_form.add_constraint(z1 * A1 + z2 * A2 + D >> 0)
+paper_form.add_constraint(A1 * z1 + A2 * z2 + D >> 0)
 paper_form.optimize(z1 + z2)
 
 assert paper_form.to_cbf() == beispiel_a.to_cbf()
