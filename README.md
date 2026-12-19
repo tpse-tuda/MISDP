@@ -66,7 +66,7 @@ The scripts print nothing; they write the CBF files. Solve a file with SCIP-SDP:
 `m.compile()` returns the canonical form of the model (a `ProblemIR`) that the writer reads,
 and `m.to_cbf()` returns the file content as a string. `help(ms.Model)` shows the full API.
 
-More examples are in `misdp.examples`: Beispiel A, stable set, Max-Cut, a dual LMI,
+More examples are in `misdp.examples`: Example A, stable set, Max-Cut, a dual LMI,
 truss topology design, cardinality-constrained least squares and min-k partitioning, each
 with its LaTeX formulation and known optimum.
 

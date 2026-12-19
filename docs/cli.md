@@ -42,7 +42,7 @@ use `-o FILE` there.
 > Both commands execute the Python file in the same process, like `python FILE.py`,
 > with your user's rights and without a sandbox. Only run files you trust.
 
-The examples on this page use the file of Beispiel A from the [tutorial](tutorial.md). To
+The examples on this page use the file of Example A from the [tutorial](tutorial.md). To
 follow along, write it with:
 
 ```python

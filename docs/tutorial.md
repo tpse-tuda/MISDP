@@ -1,7 +1,7 @@
 # Tutorial
 
 This tutorial builds three models step by step: the stable set example of the project
-slides, Beispiel A, and Max-Cut. All three are also in the example collection
+slides, Example A, and Max-Cut. All three are also in the example collection
 `misdp.examples` (see [Example collection](#example-collection) at the end). Install
 the MISDP Modeling Framework first ([Getting started](getting-started.md)).
 
@@ -63,9 +63,9 @@ print(stable_set.summary())
 > (here 2). An exact formulation needs `rank(X) = 1`; rank-1 constraints are out of scope
 > for the framework. The example stays because it shows the modeling features in a few lines.
 
-## Beispiel A: matrices from variables and numbers
+## Example A: matrices from variables and numbers
 
-Beispiel A comes from the project briefing. It has two integer variables and one 2×2
+Example A comes from the project briefing. It has two integer variables and one 2×2
 linear matrix inequality (LMI):
 
 ```text

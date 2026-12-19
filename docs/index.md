@@ -25,7 +25,7 @@ The framework also reads CBF files back and turns them into Python code or LaTeX
 ## Where to start
 
 - [Getting started](getting-started.md): install the framework and write your first model.
-- [Tutorial](tutorial.md): stable set, Beispiel A and Max-Cut step by step.
+- [Tutorial](tutorial.md): stable set, Example A and Max-Cut step by step.
 - [Concepts](concepts.md): dual form, matrix variables, and the path from your code to the
   file.
 - [Command line](cli.md): the `misdp` command for checking and converting files.
