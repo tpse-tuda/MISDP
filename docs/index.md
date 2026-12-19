@@ -9,12 +9,12 @@ appears in a paper; the framework checks it and writes a
 ```python
 import misdp as ms
 
-m = ms.Model("beispiel_a")
+m = ms.Model("example_a")
 y1 = m.add_var("y1", vtype="integer")
 y2 = m.add_var("y2", vtype="integer")
 m.add_constraint(ms.matrix([[y1, 1.5], [1.5, y2]]) >> 0)
 m.optimize(y1 + y2)
-m.write("beispiel_a.cbf")
+m.write("example_a.cbf")
 ```
 
 The framework also reads CBF files back and turns them into Python code or LaTeX.

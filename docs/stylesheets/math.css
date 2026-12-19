@@ -1,0 +1,3 @@
+/* The dual form in concepts.md: MathML Core ignores columnalign, so align with CSS. */
+.dual-form mtd { text-align: left; padding: 0.2em 0.6em; }
+.dual-form mtd:first-child { text-align: right; }

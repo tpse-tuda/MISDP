@@ -1,7 +1,7 @@
 # Command line
 
 Installing the MISDP Modeling Framework also installs the `misdp` command. It checks CBF files and turns them into
-Python code or LaTeX, without writing any Python yourself, and turns model scripts into CBF
+Python code or LaTeX, with no Python code of your own, and turns model scripts into CBF
 files.
 
 | Command | What it does |
