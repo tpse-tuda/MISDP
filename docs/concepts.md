@@ -8,16 +8,47 @@ and the CBF file.
 The framework writes every problem in *dual form*: scalar variables `x_1, ..., x_n` and
 constraints that are affine in them.
 
-```text
-min or max   Σ_j c_j x_j + c_0
-s.t.         a_i · x + b_i ∈ K_i          for every row i, K_i ∈ {= 0, ≥ 0, ≤ 0}
-             Σ_j x_j H_kj + D_k ⪰ 0       for every PSD block k
-             lb_j ≤ x_j ≤ ub_j,  x_j integer where requested
-```
+<!-- Static MathML: no script, so it also shows under the CSP of /docs/ in misdp ui.
+LaTeX source:
+\begin{aligned}
+\min \text{ or } \max \quad & \textstyle\sum_j c_j x_j + c_0 \\
+\text{s.t.} \quad & a_i^\top x + b_i \in K_i,\ K_i \in \{= 0, \ge 0, \le 0\}
+  && \text{for every row } i \\
+& \textstyle\sum_j H_{kj} x_j + D_k \succeq 0 && \text{for every PSD block } k \\
+& \ell_j \le x_j \le u_j,\ x_j \in \mathbb{Z} \text{ where requested}
+\end{aligned}
+-->
+<div class="dual-form">
+<math display="block">
+<mtable columnalign="right left left" columnspacing="1em" rowspacing="0.4em">
+<mtr>
+<mtd><mrow><mi>min</mi><mtext>&#xA0;or&#xA0;</mtext><mi>max</mi></mrow></mtd>
+<mtd><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub></mrow></mtd>
+<mtd></mtd>
+</mtr>
+<mtr>
+<mtd><mtext>s.t.</mtext></mtd>
+<mtd><mrow><msubsup><mi>a</mi><mi>i</mi><mo>⊤</mo></msubsup><mi>x</mi><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>K</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.5em"/><msub><mi>K</mi><mi>i</mi></msub><mo>∈</mo><mo>{</mo><mo>=</mo><mn>0</mn><mo>,</mo><mo>≥</mo><mn>0</mn><mo>,</mo><mo>≤</mo><mn>0</mn><mo>}</mo></mrow></mtd>
+<mtd><mrow><mtext>for every row&#xA0;</mtext><mi>i</mi></mrow></mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>H</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>D</mi><mi>k</mi></msub><mo>⪰</mo><mn>0</mn></mrow></mtd>
+<mtd><mrow><mtext>for every PSD block&#xA0;</mtext><mi>k</mi></mrow></mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd><mrow><msub><mi>ℓ</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>u</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.5em"/><msub><mi>x</mi><mi>j</mi></msub><mo>∈</mo><mi mathvariant="double-struck">Z</mi><mtext>&#xA0;where requested</mtext></mrow></mtd>
+<mtd></mtd>
+</mtr>
+</mtable>
+</math>
+</div>
 
 A *row* is one scalar linear constraint. A *PSD block* is one linear matrix inequality
-(LMI) with symmetric matrices `H_kj` and `D_k`. In CBF the rows are `CON` with the cones
-`L=`, `L+`, `L-`, and the PSD blocks are `PSDCON` with `HCOORD` and `DCOORD`.
+(LMI) with symmetric matrices `H_kj` and `D_k`; `ℓ_j` and `u_j` are the bounds `lb` and
+`ub`. In CBF the rows are `CON` with the cones `L=`, `L+`, `L-`, and the PSD blocks are
+`PSDCON` with `HCOORD` and `DCOORD`.
 
 Why dual form only? CBF can mark only scalar variables as integer, so an integer matrix
 must be built from integer scalars anyway. SCIP-SDP also converts matrix variables
@@ -56,7 +87,7 @@ Arithmetic on variables builds expressions right away; there are no expression t
 
 - A `LinExpr` is a coefficient per variable plus a constant: `2 * x + y - 1`.
 - A `MatExpr` is a symmetric coefficient matrix per variable plus a constant matrix:
-  `ms.matrix([[x, 1], [1, y]])`, `x * A + D` with numpy arrays, or `X - 2 * Y` with matrix
+  `ms.matrix([[x, 1], [1, y]])`, `A * x + D` with numpy arrays, or `X - 2 * Y` with matrix
   variables.
 
 Comparisons make constraints:
@@ -165,7 +196,7 @@ of the file, before `VER`:
 
 ```text
 # misdp-cbf 1
-# misdp-model {"name": "beispiel_a", "sense": "MIN", "has_objective": true}
+# misdp-model {"name": "example_a", "sense": "MIN", "has_objective": true}
 # misdp-var 0 "y1"
 ```
 
