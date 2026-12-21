@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="misdp">
+  <title>misdp</title>
+  <rect width="64" height="64" rx="12" fill="#1c62b7"/>
+  <g transform="translate(4.5 4.5) scale(0.86)">
+  <path d="M14 8H7V56H14M50 8H57V56H50" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="square"/>
+  <path d="M14 15.7L24 14V24Z" fill="#ffffff"/>
+  <path d="M27 15.7L37 14V24Z" fill="#ffffff" fill-opacity="0.45"/>
+  <path d="M40 15.7L50 14V24Z" fill="#ffffff" fill-opacity="0.2"/>
+  <path d="M14 28.7L24 27V37Z" fill="#ffffff" fill-opacity="0.45"/>
+  <path d="M27 28.7L37 27V37Z" fill="#ffffff"/>
+  <path d="M40 28.7L50 27V37Z" fill="#ffffff" fill-opacity="0.45"/>
+  <path d="M14 41.7L24 40V50Z" fill="#ffffff" fill-opacity="0.2"/>
+  <path d="M27 41.7L37 40V50Z" fill="#ffffff" fill-opacity="0.45"/>
+  <path d="M40 41.7L50 40V50Z" fill="#ffffff"/>
+  </g>
+</svg>
