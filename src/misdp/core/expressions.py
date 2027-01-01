@@ -100,7 +100,10 @@ def _float_array(value: object) -> npt.NDArray[np.float64] | None:
         try:
             return array.astype(float)
         except OverflowError:
-            return np.vectorize(_to_float, otypes=[float])(array)  # type: ignore[no-any-return]
+            floats: npt.NDArray[np.float64] = np.vectorize(_to_float, otypes=[float])(
+                array
+            )
+            return floats
     if np.iscomplexobj(array):
         return None
     return array.astype(float, copy=False)

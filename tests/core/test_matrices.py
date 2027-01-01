@@ -554,7 +554,8 @@ def test_constant_expressions_in_an_array_count_as_numbers() -> None:
     v = m.add_vars(2, "v")
     one = x - x + 1
     numbers = np.array([[1.0, 2.0], [2.0, 1.0]])
-    array = np.array([[one, 2], [2, one]], dtype=object)
+    # Any: numpy 2.6 types object array <op> misdp object as an ndarray
+    array: Any = np.array([[one, 2], [2, one]], dtype=object)
     assert entries(X + array) == entries(X + numbers)
     assert entries(array - X) == entries(numbers - X)
     assert entries((X >> array).expr) == entries((X >> numbers).expr)
