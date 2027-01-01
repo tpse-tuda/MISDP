@@ -1,0 +1,4 @@
+/* The dual form in concepts.md: MathML Core ignores columnalign, so align with CSS. */
+.dual-form mtd { text-align: left; padding: 0.2em 0.6em; }
+/* Chromium aligns block content such as <mrow> only with the -webkit- value. */
+.dual-form mtd:first-child { text-align: right; text-align: -webkit-right; }

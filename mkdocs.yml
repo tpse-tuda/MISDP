@@ -21,6 +21,9 @@ theme:
   features:
     - content.code.copy
 
+extra_css:
+  - stylesheets/math.css
+
 markdown_extensions:
   - toc:
       permalink: true
