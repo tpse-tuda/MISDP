@@ -1,3 +1,5 @@
+<img src="docs/assets/misdp-logo.svg" alt="" width="72">
+
 # MISDP Modeling Framework
 
 > **Version 0.2.0.** The framework is under active development; a web interface follows in
