@@ -44,6 +44,8 @@
     
       <link rel="stylesheet" href="assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="stylesheets/math.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -521,12 +523,12 @@ appears in a paper; the framework checks it and writes a
 <a href="https://github.com/scipopt/SCIP-SDP">SCIP-SDP</a> solver reads directly.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"beispiel_a"</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"example_a"</span><span class="p">)</span>
 <span class="n">y1</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y1"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
 <span class="n">y2</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y2"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="n">y1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y2</span><span class="p">]])</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y1</span> <span class="o">+</span> <span class="n">y2</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"example_a.cbf"</span><span class="p">)</span>
 </code></pre></div>
 <p>The framework also reads CBF files back and turns them into Python code or LaTeX.</p>
 <blockquote>
@@ -536,7 +538,7 @@ in a later release.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="getting-started/">Getting started</a>: install the framework and write your first model.</li>
-<li><a href="tutorial/">Tutorial</a>: stable set, Beispiel A and Max-Cut step by step.</li>
+<li><a href="tutorial/">Tutorial</a>: stable set, Example A and Max-Cut step by step.</li>
 <li><a href="concepts/">Concepts</a>: dual form, matrix variables, and the path from your code to the
   file.</li>
 <li><a href="cli/">Command line</a>: the <code>misdp</code> command for checking and converting files.</li>

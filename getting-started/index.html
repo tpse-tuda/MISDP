@@ -46,6 +46,8 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../stylesheets/math.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -646,6 +648,13 @@ can), <code>python -m pip</code> and <code>python -m misdp</code> do the same.</
 <p>The <code>@v0.2.0</code> at the end installs this release. Without it, pip installs the current
 state of the <code>main</code> branch. If an older version is installed, pip keeps it; add
 <code>--force-reinstall --no-deps</code> to the command to switch to this release.</p>
+<p>With conda instead of venv, create a conda environment and install the framework into it
+with pip (there is no conda package). Installing <code>numpy</code> and <code>scipy</code> with conda first lets
+pip reuse them:</p>
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>misdp<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>git
+conda<span class="w"> </span>activate<span class="w"> </span>misdp
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"misdp @ git+https://github.com/tpse-tuda/MISDP.git@v0.2.0"</span>
+</code></pre></div>
 <p>Check that it worked:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import misdp; print(misdp.__version__)"</span>
 </code></pre></div>
@@ -662,14 +671,14 @@ integrality it is 4, for example at <code>y1 = 1, y2 = 3</code>.</p>
 <p>Save this as <code>first_model.py</code> and run it with <code>python first_model.py</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"beispiel_a"</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"example_a"</span><span class="p">)</span>
 <span class="n">y1</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y1"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
 <span class="n">y2</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y2"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="n">y1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y2</span><span class="p">]])</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"lmi"</span><span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y1</span> <span class="o">+</span> <span class="n">y2</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
-<span class="n">m</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"example_a.cbf"</span><span class="p">)</span>
 </code></pre></div>
 <p>Line by line:</p>
 <ul>
@@ -683,7 +692,7 @@ integrality it is 4, for example at <code>y1 = 1, y2 = 3</code>.</p>
 <li><code>m.summary()</code> returns an overview of the model as text; <code>m.write(...)</code> writes the CBF file.</li>
 </ul>
 <h2 id="the-cbf-file">The CBF file<a class="headerlink" href="#the-cbf-file" title="Permanent link">&para;</a></h2>
-<p><code>beispiel_a.cbf</code> is a plain text file in the
+<p><code>example_a.cbf</code> is a plain text file in the
 <a href="http://cblib.zib.de/doc/format2.pdf">Conic Benchmark Format</a>, version 2. It starts with a
 few comment lines (<code># misdp-...</code>) that store the names you chose; solvers ignore them. Here
 is the rest, the problem itself:</p>
@@ -729,7 +738,7 @@ The <a href="../concepts/">Concepts</a> page explains the dual form behind this 
 <p>The framework does not solve problems; <a href="https://github.com/scipopt/SCIP-SDP">SCIP-SDP</a> does,
 and it is installed separately (see the build instructions in its repository). With
 SCIP-SDP installed, run:</p>
-<div class="highlight"><pre><span></span><code>scipsdp<span class="w"> </span>-c<span class="w"> </span><span class="s2">"read beispiel_a.cbf optimize display solution quit"</span>
+<div class="highlight"><pre><span></span><code>scipsdp<span class="w"> </span>-c<span class="w"> </span><span class="s2">"read example_a.cbf optimize display solution quit"</span>
 </code></pre></div>
 <p>SCIP-SDP reports <code>optimal solution found</code> and <code>objective value: 4</code> (checked with SCIP-SDP 4.4.0).</p>
 <h2 id="read-a-file-back">Read a file back<a class="headerlink" href="#read-a-file-back" title="Permanent link">&para;</a></h2>
@@ -738,7 +747,7 @@ names, and you can turn it into Python code or LaTeX. Run this in the same folde
 example as <code>read_back.py</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">misdp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ms</span>
 
-<span class="n">m2</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
+<span class="n">m2</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"example_a.cbf"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">to_python</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">m2</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
 </code></pre></div>

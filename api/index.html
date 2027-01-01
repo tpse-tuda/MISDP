@@ -44,6 +44,8 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../stylesheets/math.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -517,6 +519,45 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Expressions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sums-and-products-with-arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sums and products with arrays
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrix-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrix expressions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace-and-inner-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace and inner product
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1046,6 +1087,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Expressions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sums-and-products-with-arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sums and products with arrays
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrix-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrix expressions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace-and-inner-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace and inner product
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1485,6 +1565,11 @@
 docstrings, follow in <a href="#details">Details</a>. In Python, <code>help(ms.Model.add_var)</code> shows the
 same text.</p>
 <h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">&para;</a></h2>
+<p>The names in the table are the ones used on the whole page: <code>m</code> is a model; <code>x</code> and <code>k</code>
+are scalar variables; <code>y</code> is a vector of variables with the labels <code>0, 1, 2</code> and <code>w</code> one
+with the labels <code>"a"</code> and <code>"b"</code>; <code>X</code> is a symmetric matrix variable. <code>A</code> and <code>C</code> are
+symmetric numpy arrays and <code>a</code> is a 1-D numpy array, all plain numbers. Each row links to
+the section that explains it.</p>
 <table>
 <thead>
 <tr>
@@ -1494,67 +1579,71 @@ same text.</p>
 </thead>
 <tbody>
 <tr>
-<td>create a model</td>
+<td><a href="#model">create a model</a></td>
 <td><code>m = ms.Model("name")</code></td>
 </tr>
 <tr>
-<td>add a scalar variable</td>
+<td><a href="#madd_var-one-scalar">add a scalar variable</a></td>
 <td><code>x = m.add_var("x", vtype="integer", lb=0, ub=10)</code></td>
 </tr>
 <tr>
-<td>add a vector of variables</td>
-<td><code>y = m.add_vars(3, "y")</code> or <code>m.add_vars(["a", "b"], "y")</code></td>
+<td><a href="#madd_vars-a-vector">add a vector of variables</a></td>
+<td><code>y = m.add_vars(3, "y")</code>, or with labels <code>w = m.add_vars(["a", "b"], "w")</code></td>
 </tr>
 <tr>
-<td>add a symmetric matrix variable</td>
+<td><a href="#madd_matrix_var-a-symmetric-matrix">add a symmetric matrix variable</a></td>
 <td><code>X = m.add_matrix_var(3, "X", vtype="binary")</code></td>
 </tr>
 <tr>
-<td>use an entry</td>
-<td><code>y[0]</code>, <code>y["a"]</code>, <code>X[0, 1]</code> (same as <code>X[1, 0]</code>)</td>
+<td><a href="#variables">use an entry</a></td>
+<td><code>y[0]</code>, <code>w["a"]</code>, <code>X[0, 1]</code> (same as <code>X[1, 0]</code>)</td>
 </tr>
 <tr>
-<td>build a linear expression</td>
-<td><code>2 * x + 3 * y[0] - 1</code>, <code>y.sum()</code>, <code>ms.quicksum(...)</code>, <code>a @ y</code></td>
+<td><a href="#expressions">build a linear expression</a></td>
+<td><code>2 * x + 3 * y[0] - 1</code></td>
 </tr>
 <tr>
-<td>build a matrix expression</td>
-<td><code>ms.matrix([[x, 1], [1, k]])</code>, <code>X - 2 * A</code>, <code>x * A</code></td>
+<td><a href="#sums-and-products-with-arrays">sum over many terms</a></td>
+<td><code>y.sum()</code>, <code>ms.quicksum(...)</code>, <code>a @ y</code></td>
 </tr>
 <tr>
-<td>turn a matrix into a number</td>
+<td><a href="#matrix-expressions">build a matrix expression</a></td>
+<td><code>ms.matrix([[x, 1], [1, k]])</code>, <code>X - 2 * A</code>, <code>A * x</code></td>
+</tr>
+<tr>
+<td><a href="#trace-and-inner-product">trace and inner product</a></td>
 <td><code>ms.trace(X)</code>, <code>ms.inner(C, X)</code></td>
 </tr>
 <tr>
-<td>add a linear constraint</td>
+<td><a href="#constraints">add a linear constraint</a></td>
 <td><code>m.add_constraint(x + y[0] &lt;= 4, name="cap")</code></td>
 </tr>
 <tr>
-<td>add a PSD constraint</td>
+<td><a href="#constraints">add a PSD constraint</a></td>
 <td><code>m.add_constraint(X &gt;&gt; 0, name="psd")</code></td>
 </tr>
 <tr>
-<td>add many constraints at once</td>
+<td><a href="#madd_constraint">add many constraints at once</a></td>
 <td><code>m.add_constraint((y[i] &lt;= 1 for i in range(3)), name="ub")</code></td>
 </tr>
 <tr>
-<td>set the objective</td>
+<td><a href="#objective">set the objective</a></td>
 <td><code>m.optimize(x + y.sum())</code> or <code>m.optimize(ms.trace(X), sense="max")</code></td>
 </tr>
 <tr>
-<td>look at the model</td>
+<td><a href="#output">look at the model</a></td>
 <td><code>print(m.summary())</code></td>
 </tr>
 <tr>
-<td>write the CBF file</td>
+<td><a href="#output">write the CBF file</a></td>
 <td><code>m.write("model.cbf")</code>, or <code>m.to_cbf()</code> for the text</td>
 </tr>
 <tr>
-<td>read a CBF file</td>
+<td><a href="#reading-files-and-translating-back">read a CBF file</a></td>
 <td><code>m = ms.Model.read("model.cbf")</code></td>
 </tr>
 <tr>
-<td>get Python code or LaTeX</td>
+<td><a href="#reading-files-and-translating-back">get Python code or LaTeX</a></td>
 <td><code>m.to_python()</code>, <code>m.to_latex()</code></td>
 </tr>
 </tbody>
@@ -1578,8 +1667,10 @@ free; a binary variable always has the bounds 0 and 1.</p>
 <span class="go">(0.0, 1.0)</span>
 </code></pre></div>
 <h3 id="madd_vars-a-vector"><code>m.add_vars</code>: a vector<a class="headerlink" href="#madd_vars-a-vector" title="Permanent link">&para;</a></h3>
-<p>The first argument is the index: a number <code>n</code> for the labels <code>0, ..., n-1</code>, or a list of
-labels (numbers or strings). Type and bounds apply to every entry.</p>
+<p>The first argument is the index set: a number <code>n</code> for the labels <code>0, ..., n-1</code>, or a list
+of labels (numbers or strings). A label is the index of an entry: <code>m.add_vars(["a", "b"],
+"w")</code> creates the two variables <code>w["a"]</code> and <code>w["b"]</code>. Type and bounds apply to every
+entry.</p>
 <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add_vars</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
 <span class="go">&lt;Var y[2]: continuous, y[2] &gt;= 0&gt;</span>
@@ -1605,30 +1696,51 @@ Labels work as for vectors.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">/</span> <span class="mi">2</span>
 <span class="go">&lt;LinExpr 0.5*x&gt;</span>
 </code></pre></div>
-<p>Sums over many terms:</p>
+<h3 id="sums-and-products-with-arrays">Sums and products with arrays<a class="headerlink" href="#sums-and-products-with-arrays" title="Permanent link">&para;</a></h3>
+<p>Three ways to write a sum over many terms:</p>
+<ul>
+<li><code>y.sum()</code> adds all entries of a vector variable, each with coefficient 1:
+  <code>y[0] + y[1] + y[2]</code>.</li>
+<li><code>ms.quicksum(terms)</code> adds any terms you list, for example with a generator. Use it
+  instead of the built-in <code>sum</code> for long sums; the result is the same, but <code>quicksum</code> is
+  much faster, because <code>sum</code> builds a new expression for every term.</li>
+<li><code>a @ y</code> is the scalar product of a 1-D numpy array <code>a</code> with a vector variable <code>y</code>:
+  <code>a[0] * y[0] + a[1] * y[1] + ...</code>. <code>a</code> needs one entry per label, in the order the
+  labels were given.</li>
+</ul>
 <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="go">&lt;LinExpr y[0] + y[1] + y[2]&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ms</span><span class="o">.</span><span class="n">quicksum</span><span class="p">((</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 <span class="go">&lt;LinExpr y[0] + 2*y[1] + 3*y[2]&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span> <span class="o">@</span> <span class="n">y</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">@</span> <span class="n">y</span>
 <span class="go">&lt;LinExpr y[0] + 2*y[2]&gt;</span>
 </code></pre></div>
-<p>Use <code>ms.quicksum</code> instead of the built-in <code>sum</code> for long sums; it is much faster.</p>
+<h3 id="matrix-expressions">Matrix expressions<a class="headerlink" href="#matrix-expressions" title="Permanent link">&para;</a></h3>
 <p>Matrix expressions come from matrix variables, from <code>ms.matrix</code> (a matrix written row by
-row; entries may be variables, expressions or numbers) and from a variable times a numpy
-array. They support <code>+</code>, <code>-</code> and multiplication by a number.</p>
+row; entries may be variables, expressions or numbers) and from a numpy array times a
+variable. They support <code>+</code>, <code>-</code> and multiplication by a number.</p>
 <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">X</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">A</span> <span class="o">+</span> <span class="n">x</span> <span class="o">*</span> <span class="n">A</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">X</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">A</span> <span class="o">+</span> <span class="n">A</span> <span class="o">*</span> <span class="n">x</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">size</span>
 <span class="go">2</span>
 </code></pre></div>
-<p>Two functions turn a matrix into a linear expression:</p>
+<h3 id="trace-and-inner-product">Trace and inner product<a class="headerlink" href="#trace-and-inner-product" title="Permanent link">&para;</a></h3>
+<p>Two functions turn a matrix expression into a linear expression, for objectives and
+linear constraints:</p>
+<ul>
+<li><code>ms.trace(M)</code> is the sum of the diagonal entries, <code>M[0, 0] + M[1, 1] + ...</code>.</li>
+<li><code>ms.inner(C, M)</code> is the inner product <code>C • M</code>: the sum over all <code>i, j</code> of
+  <code>C[i, j] * M[i, j]</code>, which equals <code>trace(C @ M)</code> for symmetric <code>C</code>. <code>C</code> is a numpy
+  array of the same size; <code>ms.inner(np.eye(n), M)</code> is <code>ms.trace(M)</code>. Because <code>M</code> is
+  symmetric, an off-diagonal entry counts twice, as <code>2*X[1,0]</code> shows below.</li>
+</ul>
 <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">ms</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="go">&lt;LinExpr X[0,0] + X[1,1] + X[2,2]&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ms</span><span class="o">.</span><span class="n">inner</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>  <span class="c1"># sum over i, j of C[i, j] * X[i, j]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ms</span><span class="o">.</span><span class="n">inner</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
 <span class="go">&lt;LinExpr 2*X[1,0] + X[2,2]&gt;</span>
 </code></pre></div>
 <p>Only linear expressions are allowed: <code>x * k</code> or <code>x ** 2</code> raise a
@@ -1702,7 +1814,8 @@ for a vector, <code>y.sum()</code> or <code>a @ y</code>.</p>
 <ul>
 <li><code>m.write("demo.cbf")</code> writes the CBF file and returns its path. <code>annotate=False</code>
   leaves out the <code># misdp-</code> comments with names and groups.</li>
-<li><code>m.to_cbf()</code> returns the same content as a string.</li>
+<li><code>m.to_cbf()</code> returns the same content as a string and takes no file name: <code>write</code> is
+  the method for files.</li>
 <li><code>print(m.summary())</code> shows objective, constraints and variables in readable form.</li>
 <li><code>m.compile()</code> checks the model and returns its canonical form, a
   <a href="#misdp.ir.ProblemIR"><code>ProblemIR</code></a>. <code>write</code> and <code>to_cbf</code> call it for you; you need it
@@ -1712,20 +1825,20 @@ for a vector, <code>y.sum()</code> or <code>a @ y</code>.</p>
 <p><code>ms.Model.read</code> reads a CBF file into a new model. Thanks to the <code># misdp-</code> comments,
 names, vector and matrix variables and constraint groups come back. <code>to_python</code> and
 <code>to_latex</code> turn a model into Python code or LaTeX.</p>
-<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"beispiel_a"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y1</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y1"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y2</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y2"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="n">y1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y2</span><span class="p">]])</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"psd"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y1</span> <span class="o">+</span> <span class="n">y2</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"beispiel_a.cbf"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span>
-<span class="go">&lt;Model 'beispiel_a': 2 variables (2 integer), 0 linear constraints, 1 PSD constraint (2×2), minimize&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">to_python</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">original</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"example_a"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y1</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y1"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y2</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y2"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="n">y1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y2</span><span class="p">]])</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"psd"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">original</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y1</span> <span class="o">+</span> <span class="n">y2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"example_a.cbf"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loaded</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"example_a.cbf"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loaded</span>
+<span class="go">&lt;Model 'example_a': 2 variables (2 integer), 0 linear constraints, 1 PSD constraint (2×2), minimize&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="o">.</span><span class="n">to_python</span><span class="p">())</span>
 <span class="go"># Generated by misdp ...</span>
 <span class="go">import misdp as ms</span>
 <span class="go">&lt;BLANKLINE&gt;</span>
-<span class="go">model = ms.Model("beispiel_a")</span>
+<span class="go">model = ms.Model("example_a")</span>
 <span class="go">y1 = model.add_var("y1", vtype="integer")</span>
 <span class="go">y2 = model.add_var("y2", vtype="integer")</span>
 <span class="go">&lt;BLANKLINE&gt;</span>
@@ -1733,8 +1846,8 @@ names, vector and matrix variables and constraint groups come back. <code>to_pyt
 <span class="go">&lt;BLANKLINE&gt;</span>
 <span class="go">model.optimize(y1 + y2)</span>
 <span class="go">&lt;BLANKLINE&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
-<span class="go">% Generated by misdp ... from model 'beispiel_a'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
+<span class="go">% Generated by misdp ... from model 'example_a'</span>
 <span class="go">\begin{align*}</span>
 <span class="go">\min \quad &amp; y_{1} + y_{2} \\</span>
 <span class="go">\text{s.t.} \quad &amp; \begin{bmatrix} y_{1} &amp; 1.5 \\ 1.5 &amp; y_{2} \end{bmatrix} \succeq 0 \\</span>
@@ -1743,9 +1856,16 @@ names, vector and matrix variables and constraint groups come back. <code>to_pyt
 <span class="go">&lt;BLANKLINE&gt;</span>
 </code></pre></div>
 <ul>
+<li><code>read</code> is called on the class, <code>ms.Model.read(path)</code>, not on a model <code>m</code>: it does not
+  change an existing model but creates a new one from the file, like <code>ms.Model("name")</code>
+  creates an empty one.</li>
 <li><code>ms.Model.read(path)</code> returns a <code>Model</code>; <code>ms.read_cbf(path)</code> returns the canonical form
   (<code>ProblemIR</code>) instead. Both read files from other tools too; without the comments the
   variables are called <code>x0</code>, <code>x1</code>, ...</li>
+<li><code>to_python()</code> and <code>to_latex()</code> return a string and take no file name. To save it, write
+  the string yourself, for example
+  <code>pathlib.Path("model.tex").write_text(m.to_latex(standalone=True))</code>; the command line
+  below writes files with <code>-o</code>.</li>
 <li><code>to_latex(standalone=True)</code> returns a complete LaTeX document instead of a formula block.</li>
 <li>The LaTeX of constraint groups in a file is dropped with a warning, because someone
   else's file could put any TeX there. For a file you trust, pass <code>trust_latex=True</code>.</li>

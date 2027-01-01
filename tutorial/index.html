@@ -46,6 +46,8 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../stylesheets/math.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -343,10 +345,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#beispiel-a-matrices-from-variables-and-numbers" class="md-nav__link">
+  <a href="#example-a-matrices-from-variables-and-numbers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Beispiel A: matrices from variables and numbers
+        Example A: matrices from variables and numbers
       
     </span>
   </a>
@@ -529,10 +531,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#beispiel-a-matrices-from-variables-and-numbers" class="md-nav__link">
+  <a href="#example-a-matrices-from-variables-and-numbers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Beispiel A: matrices from variables and numbers
+        Example A: matrices from variables and numbers
       
     </span>
   </a>
@@ -583,7 +585,7 @@
 
 <h1 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h1>
 <p>This tutorial builds three models step by step: the stable set example of the project
-slides, Beispiel A, and Max-Cut. All three are also in the example collection
+slides, Example A, and Max-Cut. All three are also in the example collection
 <code>misdp.examples</code> (see <a href="#example-collection">Example collection</a> at the end). Install
 the MISDP Modeling Framework first (<a href="../getting-started/">Getting started</a>).</p>
 <p>Each section is one Python script; run the code blocks of a section in order.</p>
@@ -634,8 +636,8 @@ of this model is the number of nodes (here 3), not the size of the largest stabl
 (here 2). An exact formulation needs <code>rank(X) = 1</code>; rank-1 constraints are out of scope
 for the framework. The example stays because it shows the modeling features in a few lines.</p>
 </blockquote>
-<h2 id="beispiel-a-matrices-from-variables-and-numbers">Beispiel A: matrices from variables and numbers<a class="headerlink" href="#beispiel-a-matrices-from-variables-and-numbers" title="Permanent link">&para;</a></h2>
-<p>Beispiel A comes from the project briefing. It has two integer variables and one 2×2
+<h2 id="example-a-matrices-from-variables-and-numbers">Example A: matrices from variables and numbers<a class="headerlink" href="#example-a-matrices-from-variables-and-numbers" title="Permanent link">&para;</a></h2>
+<p>Example A comes from the project briefing. It has two integer variables and one 2×2
 linear matrix inequality (LMI):</p>
 <div class="highlight"><pre><span></span><code>min   y1 + y2
 s.t.  [ y1   1.5 ]
@@ -652,8 +654,8 @@ numbers. The list must be square and symmetric.</p>
 <span class="n">beispiel_a</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">matrix</span><span class="p">([[</span><span class="n">y1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">y2</span><span class="p">]])</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">beispiel_a</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y1</span> <span class="o">+</span> <span class="n">y2</span><span class="p">)</span>
 </code></pre></div>
-<p>Papers often write an LMI in the form <code>y1 A1 + y2 A2 + D ⪰ 0</code> with constant matrices. You
-can write it exactly like that with numpy arrays; a variable times an array is a matrix
+<p>Papers often write an LMI in the form <code>A1 y1 + A2 y2 + D ⪰ 0</code> with constant matrices. You
+can write it exactly like that with numpy arrays; an array times a variable is a matrix
 expression:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -664,7 +666,7 @@ expression:</p>
 <span class="n">paper_form</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="s2">"beispiel_a"</span><span class="p">)</span>
 <span class="n">z1</span> <span class="o">=</span> <span class="n">paper_form</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y1"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
 <span class="n">z2</span> <span class="o">=</span> <span class="n">paper_form</span><span class="o">.</span><span class="n">add_var</span><span class="p">(</span><span class="s2">"y2"</span><span class="p">,</span> <span class="n">vtype</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">)</span>
-<span class="n">paper_form</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">z1</span> <span class="o">*</span> <span class="n">A1</span> <span class="o">+</span> <span class="n">z2</span> <span class="o">*</span> <span class="n">A2</span> <span class="o">+</span> <span class="n">D</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">paper_form</span><span class="o">.</span><span class="n">add_constraint</span><span class="p">(</span><span class="n">A1</span> <span class="o">*</span> <span class="n">z1</span> <span class="o">+</span> <span class="n">A2</span> <span class="o">*</span> <span class="n">z2</span> <span class="o">+</span> <span class="n">D</span> <span class="o">&gt;&gt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">paper_form</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">z1</span> <span class="o">+</span> <span class="n">z2</span><span class="p">)</span>
 
 <span class="k">assert</span> <span class="n">paper_form</span><span class="o">.</span><span class="n">to_cbf</span><span class="p">()</span> <span class="o">==</span> <span class="n">beispiel_a</span><span class="o">.</span><span class="n">to_cbf</span><span class="p">()</span>

@@ -46,6 +46,8 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../stylesheets/math.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -731,14 +733,47 @@ and the CBF file.</p>
 <h2 id="the-problem-class-dual-form">The problem class: dual form<a class="headerlink" href="#the-problem-class-dual-form" title="Permanent link">&para;</a></h2>
 <p>The framework writes every problem in <em>dual form</em>: scalar variables <code>x_1, ..., x_n</code> and
 constraints that are affine in them.</p>
-<div class="highlight"><pre><span></span><code>min or max   Σ_j c_j x_j + c_0
-s.t.         a_i · x + b_i ∈ K_i          for every row i, K_i ∈ {= 0, ≥ 0, ≤ 0}
-             Σ_j x_j H_kj + D_k ⪰ 0       for every PSD block k
-             lb_j ≤ x_j ≤ ub_j,  x_j integer where requested
-</code></pre></div>
+<!-- Static MathML: no script, so it also shows under the CSP of /docs/ in misdp ui.
+LaTeX source:
+\begin{aligned}
+\min \text{ or } \max \quad & \textstyle\sum_j c_j x_j + c_0 \\
+\text{s.t.} \quad & a_i^\top x + b_i \in K_i,\ K_i \in \{= 0, \ge 0, \le 0\}
+  && \text{for every row } i \\
+& \textstyle\sum_j H_{kj} x_j + D_k \succeq 0 && \text{for every PSD block } k \\
+& \ell_j \le x_j \le u_j,\ x_j \in \mathbb{Z} \text{ where requested}
+\end{aligned}
+-->
+<div class="dual-form">
+<math display="block">
+<mtable columnalign="right left left" columnspacing="1em" rowspacing="0.4em">
+<mtr>
+<mtd><mrow><mi>min</mi><mtext>&#xA0;or&#xA0;</mtext><mi>max</mi></mrow></mtd>
+<mtd><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub></mrow></mtd>
+<mtd></mtd>
+</mtr>
+<mtr>
+<mtd><mtext>s.t.</mtext></mtd>
+<mtd><mrow><msubsup><mi>a</mi><mi>i</mi><mo>⊤</mo></msubsup><mi>x</mi><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>K</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.5em"/><msub><mi>K</mi><mi>i</mi></msub><mo>∈</mo><mo>{</mo><mo>=</mo><mn>0</mn><mo>,</mo><mo>≥</mo><mn>0</mn><mo>,</mo><mo>≤</mo><mn>0</mn><mo>}</mo></mrow></mtd>
+<mtd><mrow><mtext>for every row&#xA0;</mtext><mi>i</mi></mrow></mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>H</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><msub><mi>D</mi><mi>k</mi></msub><mo>⪰</mo><mn>0</mn></mrow></mtd>
+<mtd><mrow><mtext>for every PSD block&#xA0;</mtext><mi>k</mi></mrow></mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd><mrow><msub><mi>ℓ</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>u</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.5em"/><msub><mi>x</mi><mi>j</mi></msub><mo>∈</mo><mi>ℤ</mi><mtext>&#xA0;where requested</mtext></mrow></mtd>
+<mtd></mtd>
+</mtr>
+</mtable>
+</math>
+</div>
+
 <p>A <em>row</em> is one scalar linear constraint. A <em>PSD block</em> is one linear matrix inequality
-(LMI) with symmetric matrices <code>H_kj</code> and <code>D_k</code>. In CBF the rows are <code>CON</code> with the cones
-<code>L=</code>, <code>L+</code>, <code>L-</code>, and the PSD blocks are <code>PSDCON</code> with <code>HCOORD</code> and <code>DCOORD</code>.</p>
+(LMI) with symmetric matrices <code>H_kj</code> and <code>D_k</code>; <code>ℓ_j</code> and <code>u_j</code> are the bounds <code>lb</code> and
+<code>ub</code>. In CBF the rows are <code>CON</code> with the cones <code>L=</code>, <code>L+</code>, <code>L-</code>, and the PSD blocks are
+<code>PSDCON</code> with <code>HCOORD</code> and <code>DCOORD</code>.</p>
 <p>Why dual form only? CBF can mark only scalar variables as integer, so an integer matrix
 must be built from integer scalars anyway. SCIP-SDP also converts matrix variables
 (<code>PSDVAR</code>) to scalars internally. The framework therefore never writes <code>PSDVAR</code>.</p>
@@ -766,7 +801,7 @@ that has a 1 at its position (two positions off the diagonal).</p>
 <ul>
 <li>A <code>LinExpr</code> is a coefficient per variable plus a constant: <code>2 * x + y - 1</code>.</li>
 <li>A <code>MatExpr</code> is a symmetric coefficient matrix per variable plus a constant matrix:
-  <code>ms.matrix([[x, 1], [1, y]])</code>, <code>x * A + D</code> with numpy arrays, or <code>X - 2 * Y</code> with matrix
+  <code>ms.matrix([[x, 1], [1, y]])</code>, <code>A * x + D</code> with numpy arrays, or <code>X - 2 * Y</code> with matrix
   variables.</li>
 </ul>
 <p>Comparisons make constraints:</p>
@@ -861,7 +896,7 @@ representation</em> (IR), the class <code>misdp.ProblemIR</code>:</p>
 <p>CBF has no place for names or structure, so the framework stores them in comment lines at the top
 of the file, before <code>VER</code>:</p>
 <div class="highlight"><pre><span></span><code># misdp-cbf 1
-# misdp-model {"name": "beispiel_a", "sense": "MIN", "has_objective": true}
+# misdp-model {"name": "example_a", "sense": "MIN", "has_objective": true}
 # misdp-var 0 "y1"
 </code></pre></div>
 <p>Solvers skip comment lines. The reader uses them to restore names, vector and matrix
