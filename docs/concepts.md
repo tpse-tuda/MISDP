@@ -38,7 +38,7 @@ LaTeX source:
 </mtr>
 <mtr>
 <mtd></mtd>
-<mtd><mrow><msub><mi>ℓ</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>u</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.5em"/><msub><mi>x</mi><mi>j</mi></msub><mo>∈</mo><mi mathvariant="double-struck">Z</mi><mtext>&#xA0;where requested</mtext></mrow></mtd>
+<mtd><mrow><msub><mi>ℓ</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>u</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.5em"/><msub><mi>x</mi><mi>j</mi></msub><mo>∈</mo><mi>ℤ</mi><mtext>&#xA0;where requested</mtext></mrow></mtd>
 <mtd></mtd>
 </mtr>
 </mtable>

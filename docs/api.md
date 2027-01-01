@@ -19,7 +19,7 @@ the section that explains it.
 | [add a scalar variable](#madd_var-one-scalar) | `x = m.add_var("x", vtype="integer", lb=0, ub=10)` |
 | [add a vector of variables](#madd_vars-a-vector) | `y = m.add_vars(3, "y")`, or with labels `w = m.add_vars(["a", "b"], "w")` |
 | [add a symmetric matrix variable](#madd_matrix_var-a-symmetric-matrix) | `X = m.add_matrix_var(3, "X", vtype="binary")` |
-| use an entry | `y[0]`, `w["a"]`, `X[0, 1]` (same as `X[1, 0]`) |
+| [use an entry](#variables) | `y[0]`, `w["a"]`, `X[0, 1]` (same as `X[1, 0]`) |
 | [build a linear expression](#expressions) | `2 * x + 3 * y[0] - 1` |
 | [sum over many terms](#sums-and-products-with-arrays) | `y.sum()`, `ms.quicksum(...)`, `a @ y` |
 | [build a matrix expression](#matrix-expressions) | `ms.matrix([[x, 1], [1, k]])`, `X - 2 * A`, `A * x` |
